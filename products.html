@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Products | Deep Schema Labs</title>
+<meta name="description" content="AI agents and industry-specific products from Deep Schema Labs.">
+<meta property="og:title" content="Products | Deep Schema Labs">
+<meta property="og:description" content="AI agents and industry-specific products from Deep Schema Labs.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://deepschemalabs.com/">
+<meta name="theme-color" content="#070B14">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="/"><img src="/assets/logo.svg" alt="">Deep Schema Labs</a>
+    <button class="menu" aria-label="Open menu" onclick="document.querySelector('.links').classList.toggle('open')">&#9776;</button>
+    <nav class="links">
+      <a href="/">Home</a>
+      <a href="/products.html" class="active">Products</a>
+      <a href="/about.html">About</a>
+      <a class="btn btn-primary" href="/contact.html">Contact us</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+<section class="page-head"><div class="grid-bg"></div><div class="wrap" style="position:relative">
+  <div class="kicker">Products</div><h1>AI products that do <span class="gt">real work</span></h1>
+  <p class="lead">Purpose-built AI agents and applications, each designed for a specific job and a specific industry.</p>
+</div></section>
+<section style="padding-top:24px"><div class="wrap">
+  <div class="product" id="the-coach">
+    <div><span class="tag">AI Agent</span><h3>The Coach</h3><p class="desc">An AI agent that guides people through their work with timely, personalised advice and next steps.</p></div>
+    <div><p class="desc" style="margin-bottom:20px">The Coach works alongside your team, learning from context to offer guidance, answer questions and suggest the next best action, so people improve every day without waiting for a meeting.</p><ul><li>Personalised, context-aware guidance</li><li>Actionable next steps, not generic tips</li><li>Built to fit into existing workflows</li></ul></div>
+  </div>
+  <div class="product" id="spotlight">
+    <div><span class="tag">Insights</span><h3>Spotlight</h3><p class="desc">Surfaces the signals that matter from your data, so the right people see the right thing at the right time.</p></div>
+    <div><p class="desc" style="margin-bottom:20px">Spotlight continuously scans your business data and brings the most important changes, risks and opportunities to the surface, explained in plain language.</p><ul><li>Automatic detection of what changed and why</li><li>Plain-language explanations</li><li>Alerts delivered where your team already works</li></ul></div>
+  </div>
+  <div class="product" id="the-transformer">
+    <div><span class="tag">Automation</span><h3>The Transformer</h3><p class="desc">Turns messy, unstructured inputs into clean, structured, ready-to-use outputs.</p></div>
+    <div><p class="desc" style="margin-bottom:20px">The Transformer uses AI to convert documents, records and free text into the structured formats your systems need, cutting hours of manual effort.</p><ul><li>Unstructured in, structured out</li><li>Configurable to your schema</li><li>Human review where it matters</li></ul></div>
+  </div>
+  <div class="product" id="upside">
+    <div><span class="tag">Growth</span><h3>Upside</h3><p class="desc">Finds hidden growth opportunities across your pipeline and customer base.</p></div>
+    <div><p class="desc" style="margin-bottom:20px">Upside analyses your pipeline and accounts to highlight where revenue is being left on the table, and recommends the moves most likely to capture it.</p><ul><li>Opportunity scoring and prioritisation</li><li>Recommended actions for each account</li><li>Clear view of the potential upside</li></ul></div>
+  </div>
+  <div class="product" id="aws-marketplace">
+    <div><span class="tag">Cloud</span><h3>AWS Marketplace</h3><p class="desc">Our enterprise-ready solution, available to buy and deploy directly through AWS Marketplace.</p></div>
+    <div><p class="desc" style="margin-bottom:20px">Procure through your existing AWS account and billing, and deploy into your own cloud environment with enterprise-grade security.</p><ul><li>One-click procurement through AWS</li><li>Billing consolidated on your AWS invoice</li><li>Runs in your cloud environment</li></ul></div>
+  </div>
+  <div class="product" id="atlassian-marketplace">
+    <div><span class="tag">Jira &amp; Confluence</span><h3>Atlassian Marketplace</h3><p class="desc">Brings AI-powered intelligence directly into the Atlassian tools your teams use every day.</p></div>
+    <div><p class="desc" style="margin-bottom:20px">Install from the Atlassian Marketplace in minutes and get AI-driven insight inside Jira, without changing how your team works.</p><ul><li>Installs in minutes from the Marketplace</li><li>Works inside Jira</li><li>Built on Atlassian's secure platform</li></ul></div>
+  </div>
+</div></section>
+<section><div class="wrap"><div class="band">
+  <h2>Ready to put AI agents to work?</h2>
+  <p class="sub">Tell us about your industry and the problem you want solved. We'll show you what's possible.</p>
+  <div class="cta" style="justify-content:center"><a class="btn btn-primary" href="/contact.html">Talk to us</a><a class="btn btn-ghost" href="/products.html">Explore products</a></div>
+</div></div></section>
+</main>
+<footer>
+  <div class="wrap foot">
+    <a class="brand" href="/"><img src="/assets/logo.svg" alt="">Deep Schema Labs</a>
+    <nav><a href="/products.html">Products</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="mailto:hello@deepschemalabs.com">hello@deepschemalabs.com</a></nav>
+    <span>&copy; <span id="y"></span> Deep Schema Labs</span>
+  </div>
+</footer>
+<script>document.getElementById('y').textContent=new Date().getFullYear()</script>
+</body>
+</html>

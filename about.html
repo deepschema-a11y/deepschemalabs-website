@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>About | Deep Schema Labs</title>
+<meta name="description" content="About Deep Schema Labs, a product company building AI agents for specific industries.">
+<meta property="og:title" content="About | Deep Schema Labs">
+<meta property="og:description" content="About Deep Schema Labs, a product company building AI agents for specific industries.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://deepschemalabs.com/">
+<meta name="theme-color" content="#070B14">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="/"><img src="/assets/logo.svg" alt="">Deep Schema Labs</a>
+    <button class="menu" aria-label="Open menu" onclick="document.querySelector('.links').classList.toggle('open')">&#9776;</button>
+    <nav class="links">
+      <a href="/">Home</a>
+      <a href="/products.html">Products</a>
+      <a href="/about.html" class="active">About</a>
+      <a class="btn btn-primary" href="/contact.html">Contact us</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+<section class="page-head"><div class="grid-bg"></div><div class="wrap" style="position:relative">
+  <div class="kicker">About us</div><h1>We build AI that understands <span class="gt">how work actually works</span></h1>
+  <p class="lead">Deep Schema Labs is a product company. We design, build and ship AI agents and industry-specific software that solve real problems for real teams.</p>
+</div></section>
+<section class="sec-alt"><div class="wrap split">
+  <div><div class="kicker">Our name</div><h2>Why "Deep Schema"?</h2></div>
+  <div><p class="sub" style="margin-top:0">A schema is the structure underneath everything: the entities, rules and relationships that define how a system works. Most AI skims the surface. We go deeper, modelling the real structure of each industry so our products give answers you can trust and take actions that make sense.</p></div>
+</div></section>
+<section><div class="wrap">
+  <div class="head"><div class="kicker">What we believe</div><h2>Our principles</h2></div>
+  <div class="values">
+    <div class="card"><div class="icon">&#9670;</div><h3>Depth over hype</h3><p>We focus on the hard, specific problems where AI can make a measurable difference.</p></div>
+    <div class="card"><div class="icon">&#10022;</div><h3>Products, not projects</h3><p>We build reusable products that keep improving, rather than one-off experiments.</p></div>
+    <div class="card"><div class="icon">&#8644;</div><h3>Meet teams where they work</h3><p>Our products plug into the platforms you already use, from AWS to Jira.</p></div>
+    <div class="card"><div class="icon">&#9729;</div><h3>Trust by default</h3><p>Security, privacy and explainability are part of the design from the start.</p></div>
+  </div>
+</div></section>
+<section><div class="wrap"><div class="band">
+  <h2>Ready to put AI agents to work?</h2>
+  <p class="sub">Tell us about your industry and the problem you want solved. We'll show you what's possible.</p>
+  <div class="cta" style="justify-content:center"><a class="btn btn-primary" href="/contact.html">Talk to us</a><a class="btn btn-ghost" href="/products.html">Explore products</a></div>
+</div></div></section>
+</main>
+<footer>
+  <div class="wrap foot">
+    <a class="brand" href="/"><img src="/assets/logo.svg" alt="">Deep Schema Labs</a>
+    <nav><a href="/products.html">Products</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="mailto:hello@deepschemalabs.com">hello@deepschemalabs.com</a></nav>
+    <span>&copy; <span id="y"></span> Deep Schema Labs</span>
+  </div>
+</footer>
+<script>document.getElementById('y').textContent=new Date().getFullYear()</script>
+</body>
+</html>
