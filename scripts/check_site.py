@@ -19,7 +19,7 @@ class Page(HTMLParser):
     def __init__(self):
         super().__init__()
         self.h1 = 0; self.title = ''; self.in_title = False; self.desc = None; self.canonical = None
-        self.robots = ''; self.ids = set(); self.refs = []; self.ld = []; self.in_ld = False; self.buf = ''
+        self.robots = ''; self.refresh = None; self.ids = set(); self.refs = []; self.ld = []; self.in_ld = False; self.buf = ''
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         if 'id' in a: self.ids.add(a['id'])
@@ -27,6 +27,7 @@ class Page(HTMLParser):
         if tag == 'title': self.in_title = True
         if tag == 'meta' and a.get('name') == 'description': self.desc = a.get('content', '')
         if tag == 'meta' and a.get('name') == 'robots': self.robots = a.get('content', '')
+        if tag == 'meta' and a.get('http-equiv', '').lower() == 'refresh': self.refresh = a.get('content', '')
         if tag == 'link' and a.get('rel') == 'canonical': self.canonical = a.get('href')
         for k in ('href', 'src'):
             if a.get(k): self.refs.append(a[k])
@@ -48,11 +49,20 @@ def target(path):
 
 pages = sorted(p for p in ROOT.glob('**/*.html') if '.git' not in p.parts and 'node_modules' not in p.parts)
 indexable = set()
+redirects = set()
+all_refs = []
 for f in pages:
     rel = '/' + f.relative_to(ROOT).as_posix()
     url = rel[:-len('index.html')] if rel.endswith('/index.html') or rel == '/index.html' else rel
     pg = Page(); pg.feed(f.read_text())
     def err(msg): errors.append(f'{rel}: {msg}')
+    if pg.refresh is not None:
+        # Forwarding page left at an old address: its target must exist, and nothing else is checked.
+        dest = pg.refresh.split('url=', 1)[-1].strip()
+        if not target(dest).exists(): err(f'forwards to missing page {dest}')
+        if pg.canonical != SITE + dest: err(f'canonical should be {SITE + dest}')
+        redirects.add(rel)
+        continue
     if pg.h1 != 1: err(f'has {pg.h1} <h1> elements, expected 1')
     if not pg.title.strip(): err('missing <title>')
     noindex = 'noindex' in pg.robots
@@ -69,6 +79,10 @@ for f in pages:
         elif ref.startswith('/') and not ref.startswith('//'):
             path = ref.split('#')[0].split('?')[0]
             if not target(path).exists(): err(f'broken link or asset {ref}')
+            all_refs.append((rel, path))
+
+for page, path in all_refs:
+    if path in redirects: errors.append(f'{page}: links to old address {path}; link to the page it forwards to instead')
 
 sitemap = set(re.findall(r'<loc>(.*?)</loc>', (ROOT / 'sitemap.xml').read_text()))
 for u in sorted(sitemap - indexable): errors.append(f'sitemap.xml: {u} is not an indexable page')
