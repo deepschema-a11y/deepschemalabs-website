@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Salesforce Guided Tours &amp; Walkthroughs | Spotlight</title>
+<meta name="description" content="Light up the exact button or field your users need. Build Salesforce guided tours without code, boost user adoption and answer “where do I click?” for good.">
+<link rel="canonical" href="https://deepschemalabs.com/products/spotlight/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Deep Schema Labs">
+<meta property="og:title" content="Light the way through every Salesforce page">
+<meta property="og:description" content="Guided tours that spotlight the exact button or field, then move on click by click.">
+<meta property="og:url" content="https://deepschemalabs.com/products/spotlight/">
+<meta property="og:image" content="https://deepschemalabs.com/assets/og/spotlight.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Spotlight: guided tours for Salesforce">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070B14">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/product.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Spotlight",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Salesforce Lightning Experience, desktop browser",
+  "description": "Guided tours for Salesforce that light up the exact button, field or section and walk users through a task step by step.",
+  "url": "https://deepschemalabs.com/products/spotlight/",
+  "image": "https://deepschemalabs.com/assets/og/spotlight.jpg",
+  "softwareVersion": "1.0",
+  "publisher": { "@type": "Organization", "name": "Deep Schema Labs", "url": "https://deepschemalabs.com/" }
+}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+{"@type":"ListItem","position":1,"name":"Home","item":"https://deepschemalabs.com/"},
+{"@type":"ListItem","position":2,"name":"Products","item":"https://deepschemalabs.com/products.html"},
+{"@type":"ListItem","position":3,"name":"Spotlight","item":"https://deepschemalabs.com/products/spotlight/"}]}
+</script>
+<!-- FAQ-JSONLD -->
+<script type="application/ld+json" data-faq>
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I create a guided tour in Salesforce?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "With Spotlight, open the Tours tab, click New tour, choose where it runs, add your steps and save. You do not write code. Your own components need a small one-time change so they can light up."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is Spotlight an alternative to Salesforce In-App Guidance?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It is a companion. In-App Guidance covers standard Salesforce screens. Spotlight lights up elements inside your own custom components, and one tour can use both."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can Spotlight highlight standard Salesforce buttons and fields?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Not directly, because Lightning security protects them. The tour card gives directions in words, or points the user to an In-App Guidance walkthrough."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do I need Agentforce or AI?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. You can build and run tours without either."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do users need a browser extension?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Spotlight runs inside Salesforce."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does Spotlight work on mobile?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "This release is made for Lightning Experience in a desktop browser."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What data does Spotlight store?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It can record which tours ran, which steps lit up and which targets were missing. It does not store field values."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How does Spotlight help Salesforce user adoption?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It shows people what to do on the page they are using, at the moment they need it. They learn by completing the real task."
+   }
+  }
+ ]
+}
+</script>
+<style>
+body.product-page{--p1:#FFB75D;--p2:#F59E0B}
+.night{background:#181818}
+/* Hero mock: base styles show step 2, which is also the reduced-motion still */
+.mock{position:relative;aspect-ratio:4/3;background:#F3F3F3;border-radius:14px;overflow:hidden;font-family:Inter,system-ui,sans-serif;color:#181818}
+.mock .bar{position:absolute;background:#D9D9D9;border-radius:6px}
+.mock .field{position:absolute;left:6%;top:40%;width:52%;height:12%;}
+.mock .field small{display:block;font-size:clamp(9px,1.4vw,12px);font-weight:600;color:#444;margin-bottom:4%}
+.mock .field div{background:#fff;border:1px solid #C9C9C9;border-radius:6px;height:58%;display:flex;align-items:center;padding:0 5%;font-size:clamp(9px,1.4vw,12px);color:#666}
+.mock .go{position:absolute;left:64%;top:80%;width:30%;height:11%;border-radius:8px;background:#181818;color:#fff;font-weight:600;font-size:clamp(9px,1.4vw,13px);display:grid;place-items:center}
+.ring{position:absolute;left:62.5%;top:78%;width:33%;height:15%;border-radius:12px;border:3px solid #FFB75D;box-shadow:0 0 0 9999px rgba(0,0,0,.6);pointer-events:none}
+.tcard{position:absolute;background:#fff;border-radius:10px;padding:3% 4%;box-shadow:0 10px 30px rgba(0,0,0,.35);font-size:clamp(9px,1.35vw,12px);line-height:1.4;width:46%;opacity:0}
+.tcard b{display:block;font-size:.9em;color:#8A5A00;margin-bottom:3px}
+.tcard .tb{display:flex;gap:6px;justify-content:flex-end;margin-top:6px}
+.tcard .tb span{border:1px solid #C9C9C9;border-radius:6px;padding:1px 8px;font-size:.9em}
+.tcard .tb span:last-child{background:#FFB75D;border-color:#FFB75D}
+.c1{left:6%;top:55%}
+.c2{left:14%;top:52%;opacity:1}
+.c3{left:27%;top:36%;text-align:center}
+@media (prefers-reduced-motion:no-preference){
+  .ring{animation:ring 12s ease-in-out infinite}
+  .c1{animation:c1 12s infinite}.c2{animation:c2 12s infinite}.c3{animation:c3 12s infinite}
+  .mock .go{animation:press 12s infinite}
+}
+.paused .ring,.paused .tcard,.paused .go{animation-play-state:paused}
+@keyframes ring{
+  0%,8%{left:-5%;top:-5%;width:110%;height:110%;box-shadow:0 0 0 9999px rgba(0,0,0,0);border-color:transparent}
+  15%,38%{left:4.5%;top:37%;width:55%;height:19%;box-shadow:0 0 0 9999px rgba(0,0,0,.6);border-color:#FFB75D}
+  46%,66%{left:62.5%;top:78%;width:33%;height:15%;box-shadow:0 0 0 9999px rgba(0,0,0,.6);border-color:#FFB75D}
+  76%,100%{left:-5%;top:-5%;width:110%;height:110%;box-shadow:0 0 0 9999px rgba(0,0,0,0);border-color:transparent}
+}
+@keyframes c1{0%,14%{opacity:0}17%,37%{opacity:1}40%,100%{opacity:0}}
+@keyframes c2{0%,45%{opacity:0}48%,66%{opacity:1}69%,100%{opacity:0}}
+@keyframes c3{0%,76%{opacity:0}79%,96%{opacity:1}99%,100%{opacity:0}}
+@keyframes press{0%,67%{transform:none}69%{transform:scale(.94)}71%,100%{transform:none}}
+.pause-btn{background:none;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:6px 14px;font-size:13px;cursor:pointer;margin-top:12px}
+.pause-btn:hover{color:var(--text)}
+/* highlight styles demo */
+.styles{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:28px}
+.sty{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 10px 14px;text-align:center;font-size:13px;color:var(--muted)}
+.sty i{display:block;margin:0 auto 14px;width:70%;height:30px;border-radius:8px;background:#2A3448;position:relative}
+.s-spot{box-shadow:0 0 0 3px #FFB75D,0 0 0 400px rgba(0,0,0,.35)}
+.sty:has(.s-spot){overflow:hidden}
+.s-glow{box-shadow:0 0 18px 4px rgba(255,183,93,.7)}
+.s-pulse{box-shadow:0 0 0 0 rgba(255,183,93,.7);animation:pulse 1.8s infinite}
+.s-beacon::after{content:"";position:absolute;right:-6px;top:-6px;width:12px;height:12px;border-radius:50%;background:#FFB75D;animation:pulse 1.8s infinite}
+.s-outline{outline:2px dashed #FFB75D;outline-offset:3px}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,183,93,.7)}100%{box-shadow:0 0 0 14px rgba(255,183,93,0)}}
+@media (max-width:640px){.styles{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body class="product-page">
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="/"><img src="/assets/logo.svg" alt="" width="30" height="30">Deep Schema Labs</a>
+    <button class="menu" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+    <nav class="links" aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/products.html" class="active">Products</a>
+      <a href="/about.html">About</a>
+      <a class="btn btn-primary" href="/contact.html">Contact us</a>
+    </nav>
+  </div>
+</header>
+<div class="subnav"><div class="wrap">
+  <strong>Spotlight</strong>
+  <nav aria-label="On this page"><a href="#how-it-works">How it works</a><a href="#features">Features</a><a href="#developers">Developers</a><a href="#faq">FAQ</a></nav>
+  <a class="btn btn-primary" href="mailto:info@deepschemalabs.com?subject=Spotlight%20demo%20request">Book a demo</a>
+</div></div>
+<main id="main">
+
+<section class="p-hero night"><div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/products.html">Products</a></li><li aria-current="page">Spotlight</li></ol></nav>
+  <div class="p-hero-grid">
+    <div>
+      <span class="p-label">Guided tours for Salesforce</span>
+      <h1>Light the way through every <span class="gt">Salesforce page</span></h1>
+      <p class="lead">Your users don't need another manual. They need to see where to click. Spotlight adds Salesforce guided tours that dim the page, light up the exact button or field, and move on click by click.</p>
+      <div class="cta"><a class="btn btn-primary" href="mailto:info@deepschemalabs.com?subject=Spotlight%20demo%20request">Book a demo &rarr;</a><a class="btn btn-ghost" href="#how-it-works">See how it works</a></div>
+      <div class="trust"><span>No browser extension</span><span>No code to build a tour</span></div>
+    </div>
+    <figure>
+      <div class="visual" style="padding:14px">
+        <div class="mock" id="sp-anim" role="img" aria-label="Salesforce guided tour with the page dimmed and only the Contract field lit">
+          <div aria-hidden="true">
+            <span class="bar" style="left:5%;top:6%;width:42%;height:6%;background:#BDBDBD"></span>
+            <span class="bar" style="left:5%;top:16%;width:90%;height:12%;background:#E4E4E4"></span>
+            <span class="bar" style="left:8%;top:19%;width:18%;height:5%"></span><span class="bar" style="left:30%;top:19%;width:18%;height:5%"></span><span class="bar" style="left:52%;top:19%;width:18%;height:5%"></span>
+            <span class="bar" style="left:64%;top:36%;width:30%;height:5%"></span><span class="bar" style="left:64%;top:45%;width:26%;height:5%"></span><span class="bar" style="left:64%;top:54%;width:30%;height:5%"></span><span class="bar" style="left:64%;top:63%;width:22%;height:5%"></span>
+            <div class="field"><small>Contract</small><div>Select a contract ▾</div></div>
+            <span class="bar" style="left:6%;top:60%;width:20%;height:3.5%"></span><span class="bar" style="left:6%;top:65.5%;width:52%;height:7%;background:#fff;border:1px solid #DDD"></span>
+            <span class="bar" style="left:6%;top:77%;width:20%;height:3.5%"></span><span class="bar" style="left:6%;top:82.5%;width:52%;height:7%;background:#fff;border:1px solid #DDD"></span>
+            <span class="go">Check my work</span>
+            <span class="ring"></span>
+            <div class="tcard c1"><b>Step 1 of 3</b>Pick the activated contract for this deal.<div class="tb"><span>Back</span><span>Next</span></div></div>
+            <div class="tcard c2"><b>Step 2 of 3</b>Click Check my work.<div class="tb"><span>Back</span><span>Next</span></div></div>
+            <div class="tcard c3"><b>Step 3 of 3</b>That's it. You're done.<div class="tb" style="justify-content:center"><span>Done</span></div></div>
+          </div>
+        </div>
+      </div>
+      <button class="pause-btn" type="button" data-pause="sp-anim" aria-pressed="false">Pause animation</button>
+    </figure>
+  </div>
+</div></section>
+
+<section id="problem"><div class="wrap split">
+  <div><div class="kicker">The problem</div><h2>"Where do I click?" is slowing your team down</h2></div>
+  <div class="prose"><p>You built a powerful Salesforce org. Then you added custom screens, new fields and a process that changes every quarter. Training slides go stale. Help articles sit in another tab. So people guess, skip steps, or ask the colleague beside them.</p><p><strong>Spotlight answers the question right where it comes up: on the page, at the moment of work.</strong></p></div>
+</div></section>
+
+<section class="sec-alt" id="how-it-works"><div class="wrap">
+  <div class="head"><div class="kicker">How it works</div><h2>From lost to done in three moves</h2></div>
+  <ol class="steps">
+    <li><h3>Dim the noise.</h3><p>The page darkens, and only the thing that matters stays lit.</p></li>
+    <li><h3>Show the step.</h3><p>A small card says what to do in plain words, right when it is needed.</p></li>
+    <li><h3>Follow the click.</h3><p>The user acts, and the light moves to the next step. No guessing, no lost place.</p></li>
+  </ol>
+</div></section>
+
+<section id="features"><div class="wrap">
+  <div class="head"><div class="kicker">Features</div><h2>Salesforce walkthroughs that feel effortless</h2></div>
+  <div class="g3">
+    <div class="card"><h3>Pinpoint highlighting</h3><p>Light up one button, one field or a whole section. The page scrolls to it on its own.</p></div>
+    <div class="card"><h3>Tours that follow along</h3><p>Steps can move on with Next, when the user clicks the lit target, or when the next screen appears.</p></div>
+    <div class="card"><h3>Ready for screen flows</h3><p>Guide users from one flow screen to the next when the screens use your own components.</p></div>
+    <div class="card"><h3>Five highlight styles</h3><p>Choose spotlight, glow, pulse, beacon or outline, and match the colour to your brand without code.</p></div>
+    <div class="card"><h3>Never a dead end</h3><p>Is the target in a closed section? The card tells the user what to open. Is it missing? The card gives directions, and the user can skip ahead.</p></div>
+    <div class="card"><h3>Practice, not theory</h3><p>People learn by doing the real task on the real page. Spotlight points; the user acts.</p></div>
+  </div>
+  <div class="styles" aria-label="The five highlight styles">
+    <div class="sty"><i class="s-spot"></i>Spotlight</div>
+    <div class="sty"><i class="s-glow"></i>Glow</div>
+    <div class="sty"><i class="s-pulse"></i>Pulse</div>
+    <div class="sty"><i class="s-beacon"></i>Beacon</div>
+    <div class="sty"><i class="s-outline"></i>Outline</div>
+  </div>
+</div></section>
+
+<section class="sec-alt" id="builder"><div class="wrap">
+  <div class="row">
+    <div>
+      <div class="kicker">Tour builder</div>
+      <h2>Build your first tour without writing code</h2>
+      <p class="sub">If you can describe the task, you can build the tour.</p>
+      <ol class="timeline" style="margin-top:32px">
+        <li><strong>Name it and place it.</strong>Choose an object's record pages or another page in your app.</li>
+        <li><strong>Add your steps.</strong>Pick what to point at from a list, write the card text, and set when the tour moves on.</li>
+        <li><strong>Review, save, run.</strong>Try it on the live page with one click. Change it whenever your process changes.</li>
+      </ol>
+      <a class="btn btn-primary" href="mailto:info@deepschemalabs.com?subject=Spotlight%20demo%20request">Book a demo</a>
+    </div>
+    <figure class="visual">
+      <svg viewBox="0 0 460 330" role="img" aria-labelledby="tb-t">
+        <title id="tb-t">Illustration of the Spotlight tour builder with three steps, each pointing at a target and moving on when the user clicks</title>
+        <g font-family="Inter,system-ui,sans-serif" font-size="12">
+          <text x="20" y="30" fill="#E2E8F0" font-weight="700" font-size="14">New tour: Link the contract</text>
+          <text x="20" y="50" fill="#94A3B8" font-size="11">Runs on: Opportunity record pages</text>
+          <g>
+            <rect x="20" y="68" width="420" height="66" rx="10" fill="#111B30" stroke="#FFB75D"/>
+            <circle cx="44" cy="101" r="13" fill="#FFB75D"/><text x="40" y="106" fill="#181818" font-weight="700">1</text>
+            <text x="68" y="95" fill="#E2E8F0" font-weight="600">Target: Contract field</text>
+            <text x="68" y="114" fill="#94A3B8" font-size="11">"Pick the activated contract for this deal."</text>
+            <rect x="330" y="88" width="96" height="24" rx="12" fill="#1E293B"/><text x="342" y="104" fill="#FDE68A" font-size="11">Moves on: Next</text>
+          </g>
+          <g>
+            <rect x="20" y="146" width="420" height="66" rx="10" fill="#111B30" stroke="#2A3958"/>
+            <circle cx="44" cy="179" r="13" fill="#334155"/><text x="40" y="184" fill="#E2E8F0" font-weight="700">2</text>
+            <text x="68" y="173" fill="#E2E8F0" font-weight="600">Target: Check my work button</text>
+            <text x="68" y="192" fill="#94A3B8" font-size="11">"Click Check my work."</text>
+            <rect x="320" y="166" width="106" height="24" rx="12" fill="#1E293B"/><text x="331" y="182" fill="#FDE68A" font-size="11">Moves on: click</text>
+          </g>
+          <g>
+            <rect x="20" y="224" width="420" height="66" rx="10" fill="#111B30" stroke="#2A3958"/>
+            <circle cx="44" cy="257" r="13" fill="#334155"/><text x="40" y="262" fill="#E2E8F0" font-weight="700">3</text>
+            <text x="68" y="251" fill="#E2E8F0" font-weight="600">Whole page</text>
+            <text x="68" y="270" fill="#94A3B8" font-size="11">"That's it. You're done."</text>
+            <rect x="336" y="244" width="90" height="24" rx="12" fill="#1E293B"/><text x="349" y="260" fill="#FDE68A" font-size="11">Ends: Done</text>
+          </g>
+          <rect x="20" y="302" width="110" height="22" rx="11" fill="#FFB75D"/><text x="36" y="317" fill="#181818" font-weight="700" font-size="11">Try it on page</text>
+        </g>
+      </svg>
+      <figcaption>Illustration</figcaption>
+    </figure>
+  </div>
+</div></section>
+
+<section id="who-it-helps"><div class="wrap">
+  <div class="head"><div class="kicker">Who it helps</div><h2>One light, many bright moments</h2></div>
+  <div class="g4">
+    <div class="card"><h3>Onboard new hires</h3><p>Walk people through their first record, step by step, from day one.</p></div>
+    <div class="card"><h3>Launch new features</h3><p>Show users what changed on the page where it changed.</p></div>
+    <div class="card"><h3>Get complex processes right</h3><p>Guide approvals, contracts and handovers in the correct order.</p></div>
+    <div class="card"><h3>Ease the load on support</h3><p>Give repeat questions an answer that shows the way.</p></div>
+  </div>
+</div></section>
+
+<section class="sec-alt" id="developers"><div class="wrap row">
+  <div>
+    <div class="kicker">Developers</div>
+    <h2>Guided tours for Lightning Web Components, in one tag</h2>
+    <p class="sub">Wrap the element. That is the whole change.</p>
+    <ul class="ticks">
+      <li><strong>Works with what you have.</strong> Adapters for Lightning Web Components, Aura and Visualforce.</li>
+      <li><strong>Start a tour from your own code.</strong> One helper call launches it from any component you allow.</li>
+      <li><strong>Can't change a component?</strong> Put a zone around it and light up the whole region.</li>
+      <li><strong>Open by design.</strong> A documented message channel lets your own components and analytics listen in.</li>
+    </ul>
+  </div>
+<pre class="code"><span class="t">&lt;c-coach-target</span> <span class="a">coach-id</span>=<span class="s">"approvalPanel.approve"</span> <span class="a">label</span>=<span class="s">"Approve button"</span><span class="t">&gt;</span>
+    <span class="t">&lt;lightning-button</span> <span class="a">label</span>=<span class="s">"Approve"</span><span class="t">&gt;&lt;/lightning-button&gt;</span>
+<span class="t">&lt;/c-coach-target&gt;</span></pre>
+</div></section>
+
+<section id="in-app-guidance"><div class="wrap">
+  <div class="head"><div class="kicker">Works with In-App Guidance</div><h2>The missing piece next to Salesforce In-App Guidance</h2><p class="sub">In-App Guidance is made for standard Salesforce screens. Spotlight shines on the custom components you build. Use them together, and one tour can cover both.</p></div>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>On the page</th><th>What Spotlight does</th></tr></thead>
+    <tbody>
+      <tr><td>Your own Lightning Web Components, Aura components and Visualforce pages</td><td>Lights up the exact element</td></tr>
+      <tr><td>A component you cannot change</td><td>Lights up the whole region</td></tr>
+      <tr><td>Standard Salesforce buttons and fields</td><td>Shows clear directions on the card, or points the user to your In-App Guidance walkthrough</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section class="sec-alt" id="security"><div class="wrap">
+  <div class="head"><div class="kicker">Security</div><h2>Bright for users. Quiet on your data.</h2></div>
+  <div class="g4">
+    <div class="card"><h3>It points, never acts</h3><p>Spotlight does not click, type or save for anyone.</p></div>
+    <div class="card"><h3>It respects Lightning security</h3><p>Each component highlights only its own elements.</p></div>
+    <div class="card"><h3>It keeps data small</h3><p>Spotlight records which tours ran and which steps lit up, never field values.</p></div>
+    <div class="card"><h3>You decide who starts tours</h3><p>Only components on your list can launch one, and permission sets separate admins from users.</p></div>
+  </div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <div class="head"><div class="kicker">FAQ</div><h2>Salesforce guided tours: your questions answered</h2></div>
+  <div class="faq">
+    <details><summary>How do I create a guided tour in Salesforce?</summary><p>With Spotlight, open the Tours tab, click New tour, choose where it runs, add your steps and save. You do not write code. Your own components need a small one-time change so they can light up.</p></details>
+    <details><summary>Is Spotlight an alternative to Salesforce In-App Guidance?</summary><p>It is a companion. In-App Guidance covers standard Salesforce screens. Spotlight lights up elements inside your own custom components, and one tour can use both.</p></details>
+    <details><summary>Can Spotlight highlight standard Salesforce buttons and fields?</summary><p>Not directly, because Lightning security protects them. The tour card gives directions in words, or points the user to an In-App Guidance walkthrough.</p></details>
+    <details><summary>Do I need Agentforce or AI?</summary><p>No. You can build and run tours without either.</p></details>
+    <details><summary>Do users need a browser extension?</summary><p>No. Spotlight runs inside Salesforce.</p></details>
+    <details><summary>Does Spotlight work on mobile?</summary><p>This release is made for Lightning Experience in a desktop browser.</p></details>
+    <details><summary>What data does Spotlight store?</summary><p>It can record which tours ran, which steps lit up and which targets were missing. It does not store field values.</p></details>
+    <details><summary>How does Spotlight help Salesforce user adoption?</summary><p>It shows people what to do on the page they are using, at the moment they need it. They learn by completing the real task.</p></details>
+  </div>
+</div></section>
+
+<section class="night" id="contact"><div class="wrap"><div class="band">
+  <h2>Give your users a light, not a manual</h2>
+  <p class="sub">See Spotlight guide a real task, step by step.</p>
+  <div class="cta" style="justify-content:center"><a class="btn btn-primary" href="mailto:info@deepschemalabs.com?subject=Spotlight%20demo%20request">Book a demo</a></div>
+</div>
+<p class="legal">Spotlight by Deep Schema Labs · <a href="mailto:info@deepschemalabs.com">info@deepschemalabs.com</a>. Salesforce, Lightning and Agentforce are trademarks of Salesforce, Inc. Spotlight is an independent product and is not endorsed by or affiliated with Salesforce, Inc.</p>
+</div></section>
+</main>
+<footer>
+  <div class="wrap foot">
+    <a class="brand" href="/"><img src="/assets/logo.svg" alt="" width="30" height="30">Deep Schema Labs</a>
+    <nav aria-label="Footer"><a href="/products.html">Products</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="mailto:info@deepschemalabs.com">info@deepschemalabs.com</a></nav>
+    <span>&copy; <span id="y">2026</span> Deep Schema Labs</span>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

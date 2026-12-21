@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Process Coach for Salesforce: guide, check and train users</title>
+<meta name="description" content="Show Salesforce users the next approved step, catch mistakes before a stage change, and train people where they work. Built on Agentforce.">
+<link rel="canonical" href="https://deepschemalabs.com/products/ai-process-coach/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Deep Schema Labs">
+<meta property="og:title" content="Every user, every record, the approved way">
+<meta property="og:description" content="AI Process Coach guides Salesforce users through your business processes, checks their work and trains them.">
+<meta property="og:url" content="https://deepschemalabs.com/products/ai-process-coach/">
+<meta property="og:image" content="https://deepschemalabs.com/assets/og/ai-process-coach.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI Process Coach for Salesforce">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070B14">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/product.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "AI Process Coach for Salesforce",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Salesforce Lightning Experience (web browser)",
+  "description": "A Salesforce app that guides users through approved business processes, checks records for mistakes, answers how-to questions and trains users.",
+  "url": "https://deepschemalabs.com/products/ai-process-coach/",
+  "image": "https://deepschemalabs.com/assets/og/ai-process-coach.jpg",
+  "publisher": { "@type": "Organization", "name": "Deep Schema Labs", "url": "https://deepschemalabs.com/" },
+  "featureList": [
+    "Next-step guidance on the record page",
+    "Record checks with fixes and sources",
+    "Optional stage gate with recorded overrides",
+    "Agentforce employee agent for how-to questions",
+    "Quizzes and graded practice exercises",
+    "Proficiency level per user and process"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+{"@type":"ListItem","position":1,"name":"Home","item":"https://deepschemalabs.com/"},
+{"@type":"ListItem","position":2,"name":"Products","item":"https://deepschemalabs.com/products.html"},
+{"@type":"ListItem","position":3,"name":"AI Process Coach","item":"https://deepschemalabs.com/products/ai-process-coach/"}]}
+</script>
+<!-- FAQ-JSONLD -->
+<script type="application/ld+json" data-faq>
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Does the coach change my records?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. It reads your business records and logs its own coaching activity. Users make every change. Practice exercises create separate test records."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does it replace validation rules?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Keep validation rules for the critical controls you never want bypassed. The coach covers the many cases where people need an explanation and a fix."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What happens if the AI is unavailable?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The guidance panel and the rule checks keep working, because they do not use AI. The check result tells the user that the AI review did not run."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can the coach give a wrong answer?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Any AI can make mistakes. The coach limits that risk by checking clear rules without AI, using your approved content and citing sources. Points it is unsure about are marked \"Needs review\" and do not block the user."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which processes does it support?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A contract amendment process for opportunities is included as a demo. You add your own processes as playbooks."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does it work with objects other than Opportunity?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes, with some admin work. The object needs a stage field, a copy of the included flow, and the coach's panel and button on its page."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can a user move a deal forward when the check fails?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes, by giving a reason. The coach records it and notifies the user's manager. You can also turn the stage gate off."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do we need Salesforce Knowledge or Data Cloud?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. The coach works from your playbooks alone. Both are optional sources for how-to answers."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Will it annoy experienced users?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It is designed to step back. Proficient users see only High issues, and most checks become optional for them."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is it used to rate employees?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It is meant to help people learn and to improve the process, not to rate performance. Users see their own activity, and access for others follows your Salesforce permissions."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What does it cost?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Contact us for pricing."
+   }
+  }
+ ]
+}
+</script>
+<style>
+body.product-page{--p1:#2DD4BF;--p2:#60A5FA}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:40px}
+.vs .card h3{font-size:16px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.bubbles{display:grid;gap:10px;justify-items:end}
+.bubble{background:color-mix(in srgb,var(--p2) 18%,var(--card));border:1px solid color-mix(in srgb,var(--p2) 35%,transparent);padding:10px 16px;border-radius:16px 16px 4px 16px;max-width:90%;font-size:15px}
+.bubble.bot{justify-self:start;background:var(--card);border-color:var(--line);border-radius:16px 16px 16px 4px;color:var(--muted)}
+@media (max-width:960px){.vs{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="product-page">
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="/"><img src="/assets/logo.svg" alt="" width="30" height="30">Deep Schema Labs</a>
+    <button class="menu" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+    <nav class="links" aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/products.html" class="active">Products</a>
+      <a href="/about.html">About</a>
+      <a class="btn btn-primary" href="/contact.html">Contact us</a>
+    </nav>
+  </div>
+</header>
+<div class="subnav"><div class="wrap">
+  <strong>AI Process Coach</strong>
+  <nav aria-label="On this page"><a href="#what-it-does">What it does</a><a href="#how-it-works">How it works</a><a href="#security">Security</a><a href="#requirements">Requirements</a><a href="#faq">FAQ</a></nav>
+  <a class="btn btn-primary" href="mailto:info@deepschemalabs.com?subject=AI%20Process%20Coach%20demo%20request">Request a demo</a>
+</div></div>
+<main id="main">
+
+<section class="p-hero"><div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/products.html">Products</a></li><li aria-current="page">AI Process Coach</li></ol></nav>
+  <div class="p-hero-grid">
+    <div>
+      <span class="p-label">An Agentforce app for Salesforce</span>
+      <h1>Every user, every record, <span class="gt">the approved way.</span></h1>
+      <p class="lead">AI Process Coach shows Salesforce users the next correct step, checks their work before a deal moves on, and trains them on the way your company works.</p>
+      <div class="cta"><a class="btn btn-primary" href="mailto:info@deepschemalabs.com?subject=AI%20Process%20Coach%20demo%20request">Request a demo &rarr;</a><a class="btn btn-ghost" href="#how-it-works">See how it works</a></div>
+      <div class="trust"><span>Runs inside Salesforce</span><span>Never changes your existing business records</span><span>Cites the source of its guidance</span></div>
+    </div>
+    <figure class="visual">
+      <svg viewBox="0 0 560 420" role="img" aria-labelledby="h-t">
+        <title id="h-t">A Salesforce opportunity with the Process Coach panel showing step 3 of 6 and two High issues, next to a chat with the Process Coach agent</title>
+        <g font-family="Inter,system-ui,sans-serif" font-size="11">
+          <rect x="10" y="10" width="330" height="400" rx="14" fill="#0E1626" stroke="#2A3958"/>
+          <text x="28" y="40" fill="#94A3B8" font-size="10" font-weight="700" letter-spacing="1">OPPORTUNITY</text>
+          <text x="28" y="60" fill="#E2E8F0" font-size="15" font-weight="700">Acme Corp – 20 more seats</text>
+          <g fill="#1C2740"><rect x="28" y="76" width="68" height="20" rx="10"/><rect x="100" y="76" width="68" height="20" rx="10"/></g>
+          <rect x="172" y="76" width="76" height="20" rx="10" fill="#2DD4BF"/><text x="181" y="90" fill="#06221F" font-weight="700" font-size="10">Proposal</text>
+          <rect x="252" y="76" width="70" height="20" rx="10" fill="#1C2740"/>
+          <rect x="28" y="112" width="294" height="282" rx="12" fill="#111B30" stroke="#2DD4BF" stroke-opacity=".5"/>
+          <text x="44" y="138" fill="#5EEAD4" font-weight="700" font-size="12">Process Coach</text>
+          <text x="232" y="138" fill="#94A3B8">Step 3 of 6</text>
+          <rect x="44" y="148" width="262" height="6" rx="3" fill="#1C2740"/><rect x="44" y="148" width="131" height="6" rx="3" fill="#2DD4BF"/>
+          <text x="44" y="178" fill="#E2E8F0" font-weight="600">Next: confirm the signer and amount</text>
+          <text x="44" y="196" fill="#94A3B8">Why: amendments need a named signer.</text>
+          <text x="44" y="212" fill="#60A5FA">Source: Contract Amendment playbook §3</text>
+          <g>
+            <rect x="44" y="230" width="262" height="64" rx="10" fill="#2A1416" stroke="#C23934" stroke-opacity=".6"/>
+            <rect x="56" y="242" width="38" height="16" rx="4" fill="#C23934"/><text x="61" y="254" fill="#fff" font-weight="700" font-size="9">HIGH</text>
+            <text x="102" y="254" fill="#FECACA" font-weight="600">Amount is missing</text>
+            <text x="56" y="280" fill="#FCA5A5">Fix: enter the amended amount.</text>
+          </g>
+          <g>
+            <rect x="44" y="304" width="262" height="64" rx="10" fill="#2A1416" stroke="#C23934" stroke-opacity=".6"/>
+            <rect x="56" y="316" width="38" height="16" rx="4" fill="#C23934"/><text x="61" y="328" fill="#fff" font-weight="700" font-size="9">HIGH</text>
+            <text x="102" y="328" fill="#FECACA" font-weight="600">No signer recorded</text>
+            <text x="56" y="354" fill="#FCA5A5">Fix: add the customer signer.</text>
+          </g>
+          <rect x="356" y="60" width="194" height="320" rx="14" fill="#0E1626" stroke="#2A3958"/>
+          <text x="372" y="88" fill="#E2E8F0" font-weight="700" font-size="12">Process Coach agent</text>
+          <rect x="398" y="104" width="138" height="44" rx="12" fill="#1D3A5F"/><text x="410" y="122" fill="#DBEAFE">What should I do</text><text x="410" y="138" fill="#DBEAFE">next on this deal?</text>
+          <rect x="370" y="160" width="166" height="78" rx="12" fill="#152034"/><text x="382" y="180" fill="#CBD5E1">Link the activated</text><text x="382" y="196" fill="#CBD5E1">contract, then add the</text><text x="382" y="212" fill="#CBD5E1">signer and amount.</text><text x="382" y="229" fill="#5EEAD4" font-size="10">Source: playbook §2–3</text>
+          <rect x="398" y="250" width="138" height="30" rx="12" fill="#1D3A5F"/><text x="410" y="270" fill="#DBEAFE">Check my work.</text>
+          <rect x="370" y="334" width="166" height="30" rx="15" fill="#111B30" stroke="#2A3958"/><text x="384" y="353" fill="#64748B">Ask the coach…</text>
+        </g>
+      </svg>
+      <figcaption>Illustration</figcaption>
+    </figure>
+  </div>
+</div></section>
+
+<section class="sec-alt" id="problem"><div class="wrap">
+  <div class="head prose"><div class="kicker">The problem</div><h2>Your process lives in documents. Your users live in Salesforce.</h2><p>Procedures, rules and policies are written with care, then stored where nobody looks while filling in a record. People learn by asking a colleague, or by getting it wrong on a real customer.</p></div>
+  <div class="vs">
+    <div class="card"><h3>Without a coach</h3><ul class="ticks crosses">
+      <li>Steps are skipped, and someone else repairs the record later</li>
+      <li>Validation rules block a save, often without saying what to do instead</li>
+      <li>New starters learn on real customers</li>
+      <li>Guidance, training and checks drift apart when the process changes</li>
+      <li>Process owners cannot see where people get stuck</li></ul></div>
+    <div class="card" style="border-color:color-mix(in srgb,var(--p1) 40%,transparent)"><h3 style="color:var(--p1)">With AI Process Coach</h3><ul class="ticks">
+      <li>Users see the next step on the record they are working on</li>
+      <li>Each issue comes with a fix and the rule behind it</li>
+      <li>New starters take quizzes and practice on test records</li>
+      <li>One playbook drives guidance, checks, answers and training</li>
+      <li>Repeated mistakes and unanswered questions are recorded for them</li></ul></div>
+  </div>
+</div></section>
+
+<section id="what-it-does"><div class="wrap">
+  <div class="head"><div class="kicker">What it does</div><h2>Four ways the coach helps</h2></div>
+  <div class="rows">
+    <div class="row">
+      <div><h3>Guide: the next step, on the record</h3><p>The Process Coach panel sits on the record page. It shows where the record is in the process, what to do next, why it matters and which document says so.</p>
+        <ul class="ticks"><li>Up to three next steps, with the fields still to fill in</li><li>Rules the record breaks at this stage, each with a fix</li><li>Less help as users improve: Beginners see every issue, Proficient users see only the serious ones</li><li>Thumbs up or down, so owners learn which steps are unclear</li></ul></div>
+      <figure class="visual">
+        <svg viewBox="0 0 460 260" role="img" aria-labelledby="g-t">
+          <title id="g-t">The Process Coach panel listing the next steps, the reason and the source document</title>
+          <g font-family="Inter,system-ui,sans-serif" font-size="12">
+            <text x="20" y="32" fill="#5EEAD4" font-weight="700" font-size="13">Process Coach · Next steps</text>
+            <g><rect x="20" y="48" width="420" height="58" rx="10" fill="#111B30" stroke="#2A3958"/><circle cx="42" cy="77" r="9" fill="none" stroke="#2DD4BF" stroke-width="2"/><text x="62" y="72" fill="#E2E8F0" font-weight="600">Link the customer's activated contract</text><text x="62" y="92" fill="#94A3B8" font-size="11">Field: Contract · Source: Amendment playbook §2</text></g>
+            <g><rect x="20" y="116" width="420" height="58" rx="10" fill="#111B30" stroke="#2A3958"/><circle cx="42" cy="145" r="9" fill="none" stroke="#2DD4BF" stroke-width="2"/><text x="62" y="140" fill="#E2E8F0" font-weight="600">Enter the amended amount</text><text x="62" y="160" fill="#94A3B8" font-size="11">Field: Amount · Why: finance needs it to invoice</text></g>
+            <g><rect x="20" y="184" width="420" height="58" rx="10" fill="#111B30" stroke="#2A3958"/><circle cx="42" cy="213" r="9" fill="none" stroke="#2DD4BF" stroke-width="2"/><text x="62" y="208" fill="#E2E8F0" font-weight="600">Record who signs for the customer</text><text x="62" y="228" fill="#94A3B8" font-size="11">Field: Signer · Source: Amendment playbook §3</text><text x="390" y="218" fill="#94A3B8" font-size="14">👍 👎</text></g>
+          </g>
+        </svg>
+        <figcaption>Illustration</figcaption>
+      </figure>
+    </div>
+    <div class="row flip">
+      <div><h3>Check: find mistakes before the deal moves on</h3><p>Users click <strong>Check my work</strong> and get a list of issues, most serious first. Each one has a fix and a source.</p>
+        <ul class="ticks"><li>The same check runs in the background after a record is updated, without slowing the save</li><li>An optional stage gate stops a stage change until High issues are fixed</li><li>When a deal cannot wait, users give a reason and move on. The reason is recorded and their manager is notified</li><li>Issues close by themselves once the record is fixed and checked again</li></ul></div>
+      <figure class="visual">
+        <svg viewBox="0 0 460 250" role="img" aria-labelledby="c-t">
+          <title id="c-t">Check my work results: two High issues and one Medium issue, with fixes for the High issues</title>
+          <g font-family="Inter,system-ui,sans-serif" font-size="12">
+            <text x="20" y="32" fill="#E2E8F0" font-weight="700" font-size="14">Check my work · 3 issues</text>
+            <g><rect x="20" y="48" width="420" height="56" rx="10" fill="#2A1416" stroke="#C23934" stroke-opacity=".6"/><rect x="34" y="60" width="40" height="18" rx="4" fill="#C23934"/><text x="40" y="73" fill="#fff" font-weight="700" font-size="10">HIGH</text><text x="84" y="73" fill="#FECACA" font-weight="600">Amount is missing</text><text x="34" y="95" fill="#FCA5A5" font-size="11">Fix: enter the amended amount. Rule: Amendment playbook §3</text></g>
+            <g><rect x="20" y="114" width="420" height="56" rx="10" fill="#2A1416" stroke="#C23934" stroke-opacity=".6"/><rect x="34" y="126" width="40" height="18" rx="4" fill="#C23934"/><text x="40" y="139" fill="#fff" font-weight="700" font-size="10">HIGH</text><text x="84" y="139" fill="#FECACA" font-weight="600">Nobody is recorded as the signer</text><text x="34" y="161" fill="#FCA5A5" font-size="11">Fix: add the customer signer. Rule: Amendment playbook §3</text></g>
+            <g><rect x="20" y="180" width="420" height="56" rx="10" fill="#2A2410" stroke="#CA8A04" stroke-opacity=".6"/><rect x="34" y="192" width="58" height="18" rx="4" fill="#A16207"/><text x="40" y="205" fill="#fff" font-weight="700" font-size="10">MEDIUM</text><text x="102" y="205" fill="#FDE68A" font-weight="600">Description does not say what is changing</text><text x="34" y="227" fill="#FDE68A" font-size="11" opacity=".8">AI review · Source: Amendment playbook §4</text></g>
+          </g>
+        </svg>
+        <figcaption>Illustration</figcaption>
+      </figure>
+    </div>
+    <div class="row">
+      <div><h3>Train: practice without risk</h3><p>Users ask the agent for a quiz or a practice exercise. Both come from the same playbook they use at work.</p>
+        <ul class="ticks"><li>Five-question quizzes, with an explanation for each answer</li><li>Practice exercises on test records, graded out of 100</li><li>Hints when a user is stuck, at a small cost to the score</li><li>An exercise is assigned when someone repeats the same mistake</li></ul></div>
+      <figure class="visual">
+        <svg viewBox="0 0 460 250" role="img" aria-labelledby="t-t">
+          <title id="t-t">The Process Coach agent asking question 3 of 5 in a quiz</title>
+          <g font-family="Inter,system-ui,sans-serif" font-size="12">
+            <text x="20" y="32" fill="#E2E8F0" font-weight="700" font-size="14">Quiz: Contract amendment</text><text x="360" y="32" fill="#94A3B8">Question 3 of 5</text>
+            <g fill="#1C2740"><rect x="20" y="44" width="80" height="6" rx="3" fill="#2DD4BF"/><rect x="104" y="44" width="80" height="6" rx="3" fill="#2DD4BF"/><rect x="188" y="44" width="80" height="6" rx="3" fill="#60A5FA"/><rect x="272" y="44" width="80" height="6" rx="3"/><rect x="356" y="44" width="84" height="6" rx="3"/></g>
+            <text x="20" y="84" fill="#E2E8F0" font-weight="600">Which contract should an amendment be linked to?</text>
+            <g><rect x="20" y="100" width="420" height="36" rx="8" fill="#111B30" stroke="#2A3958"/><text x="36" y="123" fill="#CBD5E1">A. The most recent draft contract</text></g>
+            <g><rect x="20" y="144" width="420" height="36" rx="8" fill="#0F2A2A" stroke="#2DD4BF"/><text x="36" y="167" fill="#E2E8F0" font-weight="600">B. The customer's activated contract</text><text x="410" y="167" fill="#2DD4BF" font-weight="700">✓</text></g>
+            <g><rect x="20" y="188" width="420" height="36" rx="8" fill="#111B30" stroke="#2A3958"/><text x="36" y="211" fill="#CBD5E1">C. Any contract for the same account</text></g>
+          </g>
+        </svg>
+        <figcaption>Illustration</figcaption>
+      </figure>
+    </div>
+    <div class="row flip">
+      <div><h3>Learn: see where people get stuck</h3><p>Quizzes, practice and the quality of real records combine into a level for each user and process: Beginner, Practitioner or Proficient.</p>
+        <ul class="ticks"><li>Everyone starts as a Beginner, and the coach steps back as they improve</li><li>Questions the agent cannot answer go to the process owner</li><li>Findings, overrides and scores are Salesforce records you can report on</li></ul></div>
+      <figure class="visual">
+        <svg viewBox="0 0 460 260" role="img" aria-labelledby="l-t">
+          <title id="l-t">Illustrative chart of a user's level rising over seven weeks from Beginner to Practitioner to Proficient</title>
+          <defs><linearGradient id="lg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2DD4BF" stop-opacity=".35"/><stop offset="1" stop-color="#2DD4BF" stop-opacity="0"/></linearGradient></defs>
+          <g font-family="Inter,system-ui,sans-serif" font-size="11">
+            <g stroke="#1C2740"><path d="M110 40h330M110 110h330M110 180h330"/></g>
+            <rect x="110" y="40" width="330" height="70" fill="#2DD4BF" opacity=".05"/>
+            <g fill="#94A3B8" text-anchor="end"><text x="100" y="79">Proficient</text><text x="100" y="149">Practitioner</text><text x="100" y="214">Beginner</text></g>
+            <path d="M110 220 L165 210 L220 186 L275 150 L330 128 L385 96 L440 70 L440 230 L110 230Z" fill="url(#lg)"/>
+            <path d="M110 220 L165 210 L220 186 L275 150 L330 128 L385 96 L440 70" fill="none" stroke="#2DD4BF" stroke-width="3" stroke-linejoin="round"/>
+            <g fill="#0B1222" stroke="#2DD4BF" stroke-width="2"><circle cx="110" cy="220" r="4"/><circle cx="165" cy="210" r="4"/><circle cx="220" cy="186" r="4"/><circle cx="275" cy="150" r="4"/><circle cx="330" cy="128" r="4"/><circle cx="385" cy="96" r="4"/><circle cx="440" cy="70" r="5"/></g>
+            <path d="M110 230h330" stroke="#334155"/>
+            <g fill="#64748B" text-anchor="middle"><text x="110" y="248">Wk 1</text><text x="165" y="248">2</text><text x="220" y="248">3</text><text x="275" y="248">4</text><text x="330" y="248">5</text><text x="385" y="248">6</text><text x="440" y="248">7</text></g>
+          </g>
+        </svg>
+        <figcaption>Illustrative example</figcaption>
+      </figure>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec-alt" id="ask-the-agent"><div class="wrap row">
+  <div><div class="kicker">Ask the agent</div><h2>An employee agent that knows your process</h2><p class="sub">Open the Agentforce panel and ask in your own words. The Process Coach agent works with the record you are on and answers from your approved content. If it has no approved answer, it says so and passes the question to the process owner.</p></div>
+  <div class="bubbles" aria-label="Example questions">
+    <div class="bubble">"What should I do next on this opportunity?"</div>
+    <div class="bubble">"Check my work on this record."</div>
+    <div class="bubble">"How do I link the contract on an amendment?"</div>
+    <div class="bubble">"Quiz me on the contract amendment process."</div>
+    <div class="bubble">"Give me a practice exercise."</div>
+  </div>
+</div></section>
+
+<section id="example"><div class="wrap">
+  <div class="head"><div class="kicker">Example scenario</div><h2>One contract amendment, start to finish</h2><p class="sub">A customer wants 20 more seats. This is how it goes with the contract amendment process included as a demo.</p></div>
+  <ol class="timeline">
+    <li><strong>The rep opens the opportunity.</strong>The panel shows step 2 of 6: link the customer's activated contract, not a draft.</li>
+    <li><strong>The rep tries to move to negotiation too early.</strong>The stage gate stops the change and asks for a check.</li>
+    <li><strong>The rep clicks Check my work.</strong>The amount is missing, and nobody is recorded as the signer. Each issue says how to fix it.</li>
+    <li><strong>The AI review adds one point.</strong>The description does not say what is changing. A fixed rule could not judge that.</li>
+    <li><strong>The rep fixes the record and checks again.</strong>It passes, and the deal moves on.</li>
+  </ol>
+</div></section>
+
+<section class="sec-alt" id="how-it-works"><div class="wrap">
+  <div class="head"><div class="kicker">How it works</div><h2>One playbook behind everything</h2><p class="sub">Your experts describe each process once: its stages, steps, rules, fixes and source documents. Guidance, checks, answers and training all read that playbook, so they stay consistent.</p></div>
+  <figure class="visual" style="margin-bottom:40px">
+    <svg viewBox="0 0 1000 200" role="img" aria-labelledby="f-t">
+      <title id="f-t">Five stages: your documents, approved playbook, the coach, your users, and learning that returns to the process owner</title>
+      <defs><marker id="fm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#5EEAD4"/></marker></defs>
+      <g font-family="Inter,system-ui,sans-serif" text-anchor="middle">
+        <g><rect x="10" y="40" width="160" height="80" rx="14" fill="#111B30" stroke="#2A3958"/><text x="90" y="76" fill="#E2E8F0" font-size="16" font-weight="700">Your documents</text><text x="90" y="98" fill="#94A3B8" font-size="13">procedures, policies</text></g>
+        <g><rect x="215" y="40" width="160" height="80" rx="14" fill="#0F2A2A" stroke="#2DD4BF"/><text x="295" y="76" fill="#E2E8F0" font-size="16" font-weight="700">Approved playbook</text><text x="295" y="98" fill="#94A3B8" font-size="13">stages, rules, fixes</text></g>
+        <g><rect x="420" y="40" width="160" height="80" rx="14" fill="#0F2A2A" stroke="#2DD4BF"/><text x="500" y="76" fill="#E2E8F0" font-size="16" font-weight="700">The coach</text><text x="500" y="98" fill="#94A3B8" font-size="13">guide, check, answer, train</text></g>
+        <g><rect x="625" y="40" width="160" height="80" rx="14" fill="#111B30" stroke="#2A3958"/><text x="705" y="76" fill="#E2E8F0" font-size="16" font-weight="700">Your users</text><text x="705" y="98" fill="#94A3B8" font-size="13">in Salesforce</text></g>
+        <g><rect x="830" y="40" width="160" height="80" rx="14" fill="#111B30" stroke="#60A5FA"/><text x="910" y="76" fill="#E2E8F0" font-size="16" font-weight="700">Learning</text><text x="910" y="98" fill="#94A3B8" font-size="13">mistakes, gaps</text></g>
+        <g stroke="#5EEAD4" stroke-width="2.5" fill="none"><path d="M172 80h38" marker-end="url(#fm)"/><path d="M377 80h38" marker-end="url(#fm)"/><path d="M582 80h38" marker-end="url(#fm)"/><path d="M787 80h38" marker-end="url(#fm)"/><path d="M910 122 C910 185 295 185 295 128" stroke="#60A5FA" stroke-dasharray="6 5" marker-end="url(#fm)"/></g>
+        <text x="600" y="190" fill="#93C5FD" font-size="13">back to the process owner</text>
+      </g>
+    </svg>
+  </figure>
+  <div class="g3">
+    <div class="card"><h3>Approved by your experts</h3><p>Only a playbook you have made active is used. You can send it through a Salesforce approval process first, and keep every version.</p></div>
+    <div class="card"><h3>Rules first, AI second</h3><p>Clear rules, such as "the contract must be activated", are checked without AI. They give the same answer every time and use no AI calls. AI reviews only the points that need judgement.</p></div>
+    <div class="card"><h3>New process, new playbook</h3><p>Adding another opportunity process takes a new playbook, not new code. An admin can extend the coach to other objects that have a stage field.</p></div>
+  </div>
+</div></section>
+
+<section id="knowledge"><div class="wrap">
+  <div class="head"><div class="kicker">Knowledge</div><h2>Answers from the documents you already have</h2><p class="sub">The coach always answers from your playbooks. You can also let it use your own documents. Choose one source, both or neither, and change your mind later.</p></div>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Source</th><th>What it adds</th><th>What it needs</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Approved playbooks</strong></td><td>Steps, rules and fixes for each process</td><td class="yes">Included</td></tr>
+      <tr><td><strong>Salesforce Knowledge</strong></td><td>Answers from your published articles, limited to those the user may see</td><td>Salesforce Knowledge licenses</td></tr>
+      <tr><td><strong>Agentforce Data Library</strong></td><td>Answers from files such as PDFs, once an admin connects the library to the agent</td><td>Data Cloud</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section class="sec-alt" id="roles"><div class="wrap">
+  <div class="head"><div class="kicker">Roles</div><h2>Something for everyone in the process</h2></div>
+  <div class="g4">
+    <div class="card"><h3>Sales users</h3><p>Know what to do next, and fix problems before anyone else sees them.</p></div>
+    <div class="card"><h3>Managers</h3><p>Get told when someone on the team overrides a check, and why.</p></div>
+    <div class="card"><h3>Process owners</h3><p>See which rules are broken most often and which questions have no answer yet.</p></div>
+    <div class="card"><h3>Salesforce admins</h3><p>Set up in the browser, and switch features on or off without a deployment project.</p></div>
+  </div>
+</div></section>
+
+<section id="security"><div class="wrap">
+  <div class="head"><div class="kicker">Security</div><h2>Built to respect your data</h2></div>
+  <div class="g3">
+    <div class="card"><h3>Runs as the user</h3><p>Salesforce sharing and field access apply. If a user cannot see a field, the coach says "Needs review" and does not reveal it.</p></div>
+    <div class="card"><h3>Leaves your records alone</h3><p>The coach reads business records and logs its own activity. Users make the changes. Practice exercises create separate test records. Outside a sandbox, practice is off by default for the processes you add.</p></div>
+    <div class="card"><h3>AI through Salesforce</h3><p>AI calls go through the Einstein Trust Layer. Only the information needed for the check is sent.</p></div>
+    <div class="card"><h3>AI answers are checked</h3><p>An AI finding must cite a known source. If it does not, it is marked "Needs review".</p></div>
+    <div class="card"><h3>No outside servers</h3><p>The app is built with Salesforce technology and makes no calls to external services of its own.</p></div>
+    <div class="card"><h3>Scores users cannot edit</h3><p>Users can see their own findings and level, but cannot change their scores.</p></div>
+  </div>
+  <p class="note">The app is scanned with Salesforce Code Analyzer using its Security and AppExchange rules. The latest scan has no open high-severity findings.</p>
+</div></section>
+
+<section class="sec-alt" id="setup"><div class="wrap row">
+  <div><div class="kicker">Setup</div><h2>Set up by answering a few questions</h2><p class="sub">The Coach Setup page checks your Salesforce org, asks what it needs to know and does most of the setup for you. It reports the result of each step and lists what is left to do by hand.</p></div>
+  <ol class="timeline">
+    <li><strong>Check the org.</strong>See what is ready and what is missing.</li>
+    <li><strong>Choose the people.</strong>Pick who runs, approves and uses the coach.</li>
+    <li><strong>Choose the features.</strong>Turn AI review, after-save checks, the stage gate and practice on or off.</li>
+    <li><strong>Choose the knowledge sources.</strong>See only the options your licenses allow.</li>
+    <li><strong>Run it.</strong>Running setup again later is safe.</li>
+  </ol>
+</div></section>
+
+<section id="requirements"><div class="wrap">
+  <div class="head"><div class="kicker">Requirements</div><h2>What you need</h2></div>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Requirement</th><th>Status</th><th>Used for</th></tr></thead>
+    <tbody>
+      <tr><td>Salesforce Lightning Experience, desktop browser</td><td class="yes">Required</td><td>The app and the record panel</td></tr>
+      <tr><td>Agentforce</td><td>Required for the agent</td><td>Questions, quizzes and practice by chat</td></tr>
+      <tr><td>Einstein generative AI</td><td>Required for AI features</td><td>AI review and AI-written quiz questions</td></tr>
+      <tr><td>Salesforce Knowledge</td><td>Optional</td><td>Answers from your articles</td></tr>
+      <tr><td>Data Cloud</td><td>Optional</td><td>Answers from Agentforce Data Libraries</td></tr>
+      <tr><td>Sandbox</td><td>Recommended</td><td>Practice exercises</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Salesforce licenses and AI usage are bought separately from Salesforce. Ask your Salesforce account team about your entitlements.</p>
+</div></section>
+
+<section class="sec-alt" id="pilot"><div class="wrap row">
+  <div><div class="kicker">Pilot</div><h2>Judge it on your own numbers</h2><p class="sub">Start with one process and a small team. The coach records its activity in Salesforce, so you can compare the first weeks with the last.</p></div>
+  <ul class="ticks"><li>Mistakes found per 100 records</li><li>Time for a new starter to reach Proficient</li><li>Steps followed, and checks overridden</li><li>Questions the agent could not answer</li></ul>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <div class="head"><div class="kicker">FAQ</div><h2>Questions and answers</h2></div>
+  <div class="faq">
+    <details><summary>Does the coach change my records?</summary><p>No. It reads your business records and logs its own coaching activity. Users make every change. Practice exercises create separate test records.</p></details>
+    <details><summary>Does it replace validation rules?</summary><p>No. Keep validation rules for the critical controls you never want bypassed. The coach covers the many cases where people need an explanation and a fix.</p></details>
+    <details><summary>What happens if the AI is unavailable?</summary><p>The guidance panel and the rule checks keep working, because they do not use AI. The check result tells the user that the AI review did not run.</p></details>
+    <details><summary>Can the coach give a wrong answer?</summary><p>Any AI can make mistakes. The coach limits that risk by checking clear rules without AI, using your approved content and citing sources. Points it is unsure about are marked "Needs review" and do not block the user.</p></details>
+    <details><summary>Which processes does it support?</summary><p>A contract amendment process for opportunities is included as a demo. You add your own processes as playbooks.</p></details>
+    <details><summary>Does it work with objects other than Opportunity?</summary><p>Yes, with some admin work. The object needs a stage field, a copy of the included flow, and the coach's panel and button on its page.</p></details>
+    <details><summary>Can a user move a deal forward when the check fails?</summary><p>Yes, by giving a reason. The coach records it and notifies the user's manager. You can also turn the stage gate off.</p></details>
+    <details><summary>Do we need Salesforce Knowledge or Data Cloud?</summary><p>No. The coach works from your playbooks alone. Both are optional sources for how-to answers.</p></details>
+    <details><summary>Will it annoy experienced users?</summary><p>It is designed to step back. Proficient users see only High issues, and most checks become optional for them.</p></details>
+    <details><summary>Is it used to rate employees?</summary><p>It is meant to help people learn and to improve the process, not to rate performance. Users see their own activity, and access for others follows your Salesforce permissions.</p></details>
+    <details><summary>What does it cost?</summary><p>Contact us for pricing.</p></details>
+  </div>
+</div></section>
+
+<section><div class="wrap"><div class="band">
+  <h2>See it on your own process</h2>
+  <p class="sub">Bring one process your team often gets wrong. We will show you how the coach would guide, check and train on it.</p>
+  <div class="cta" style="justify-content:center"><a class="btn btn-primary" href="mailto:info@deepschemalabs.com?subject=AI%20Process%20Coach%20demo%20request">Request a demo</a><a class="btn btn-ghost" href="/products/spotlight/">Pair it with Spotlight guided tours</a></div>
+</div>
+<p class="legal">Deep Schema Labs · <a href="mailto:info@deepschemalabs.com">info@deepschemalabs.com</a>. Salesforce, Agentforce, Einstein, Data Cloud and Lightning are trademarks of Salesforce, Inc. Deep Schema Labs is an independent company.</p>
+</div></section>
+</main>
+<footer>
+  <div class="wrap foot">
+    <a class="brand" href="/"><img src="/assets/logo.svg" alt="" width="30" height="30">Deep Schema Labs</a>
+    <nav aria-label="Footer"><a href="/products.html">Products</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="mailto:info@deepschemalabs.com">info@deepschemalabs.com</a></nav>
+    <span>&copy; <span id="y">2026</span> Deep Schema Labs</span>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

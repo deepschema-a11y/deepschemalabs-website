@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CSV File Standardisation for Salesforce | The Transformer</title>
+<meta name="description" content="Turn CSV files from many senders into one standard format inside Salesforce. Map each layout once, approve it, and let every later file run itself.">
+<link rel="canonical" href="https://deepschemalabs.com/products/the-transformer/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Deep Schema Labs">
+<meta property="og:title" content="Every sender's file. One standard format.">
+<meta property="og:description" content="A Salesforce app that maps each file layout once, then transforms every later file automatically.">
+<meta property="og:url" content="https://deepschemalabs.com/products/the-transformer/">
+<meta property="og:image" content="https://deepschemalabs.com/assets/og/the-transformer.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Files in different layouts converted into one standard table by The Transformer for Salesforce">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070B14">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/product.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "The Transformer for Salesforce",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Salesforce Lightning Experience",
+  "url": "https://deepschemalabs.com/products/the-transformer/",
+  "image": "https://deepschemalabs.com/assets/og/the-transformer.jpg",
+  "description": "A Salesforce app that turns CSV, tab-separated and pipe-separated files from many senders into one standard format.",
+  "publisher": { "@type": "Organization", "name": "Deep Schema Labs", "url": "https://deepschemalabs.com/" },
+  "featureList": [
+    "Automatic recognition of known file layouts",
+    "Drag-and-drop column mapping with live preview",
+    "Approval before a new mapping is used",
+    "Automatic processing from Salesforce Files libraries",
+    "Error files listing each rejected row and the reason",
+    "Flow, Apex and REST integration",
+    "Reports and dashboard"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+{"@type":"ListItem","position":1,"name":"Home","item":"https://deepschemalabs.com/"},
+{"@type":"ListItem","position":2,"name":"Products","item":"https://deepschemalabs.com/products.html"},
+{"@type":"ListItem","position":3,"name":"The Transformer","item":"https://deepschemalabs.com/products/the-transformer/"}]}
+</script>
+<!-- FAQ-JSONLD -->
+<script type="application/ld+json" data-faq>
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What is The Transformer?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The Transformer is a Salesforce app that converts files from many senders, each with its own layout, into one standard format. You map each layout once, and later files in that layout are transformed automatically."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which file types can it read?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It reads delimited text files: CSV, tab-separated and pipe-separated. Excel workbooks need to be saved as CSV first."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I combine CSV files that have different columns?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Create one output format with the columns you need, then map each file layout to it once. Every file then comes out with the same columns, so the results can be loaded or reported on together."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What happens when a sender changes their layout?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The file waits for a quick review instead of being processed incorrectly. If the new layout is close to one you already have, the app starts from that mapping, so there is usually less to do."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do I need to write code?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Formats, mappings and library connections are all set up on screen. Developers can use Flow, Apex and REST if you want to connect other systems."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does our data leave Salesforce?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Not in standard use. Files are read, processed and stored in your own Salesforce org. If your team chooses to add its own integration, that integration controls where its data goes."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What happens to rows with errors?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "They go into a separate error file that gives the reason for each one, while the valid rows are still delivered. If too many rows fail, the whole file is stopped so you can check it."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is there a file size limit?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The default limit is 5 MB per file. Administrators can change it within Salesforce platform limits, and larger files can be split."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is it only for financial services?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. It works for any team that receives the same kind of data in different layouts. Commission statements are simply the worked example included with the app."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How much does it cost?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Pricing depends on your needs. Contact us and we will recommend an option."
+   }
+  }
+ ]
+}
+</script>
+<style>
+body.product-page{--p1:#38BDF8;--p2:#818CF8}
+.tx-demo{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.tx-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.tx-controls label{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;font-size:14px;cursor:pointer;background:var(--card)}
+.tx-controls label:has(input:checked){border-color:var(--p1);color:var(--p1)}
+.tx-controls input{accent-color:var(--p1)}
+.tx-file{display:none;margin-bottom:14px}
+.tx-file.on{display:block}
+.tx-file h3{font-size:14px;color:var(--muted);font-weight:600;margin-bottom:8px}
+.tx-file pre{font-size:13px;white-space:pre;margin:0}
+.tx-file .junk{color:#64748B;text-decoration:line-through;text-decoration-color:rgba(248,113,113,.6)}
+.tx-out h3{font-size:14px;color:var(--muted);font-weight:600;margin-bottom:8px}
+.tx-out table{min-width:420px;font-size:14px}
+.ready .tx-out tbody tr{opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s}
+.ready .tx-out tbody tr.in{opacity:1;transform:none}
+.tx-status{font-size:14px;color:var(--muted);margin-top:12px;min-height:22px}
+.tx-demo>div{min-width:0}
+@media (max-width:960px){.tx-demo{grid-template-columns:1fr}}
+.flow-anim .pulse{animation:txpulse 3s ease-in-out infinite}
+@keyframes txpulse{0%,100%{opacity:.35}50%{opacity:1}}
+</style>
+</head>
+<body class="product-page">
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="/"><img src="/assets/logo.svg" alt="" width="30" height="30">Deep Schema Labs</a>
+    <button class="menu" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+    <nav class="links" aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/products.html" class="active">Products</a>
+      <a href="/about.html">About</a>
+      <a class="btn btn-primary" href="/contact.html">Contact us</a>
+    </nav>
+  </div>
+</header>
+<div class="subnav"><div class="wrap">
+  <strong>The Transformer</strong>
+  <nav aria-label="On this page"><a href="#how-it-works">How it works</a><a href="#features">Features</a><a href="#use-cases">Use cases</a><a href="#security">Security</a><a href="#faq">FAQ</a></nav>
+  <a class="btn btn-primary" href="mailto:info@deepschemalabs.com?subject=The%20Transformer%20demo%20request">Book a demo</a>
+</div></div>
+<main id="main">
+
+<section class="p-hero"><div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/products.html">Products</a></li><li aria-current="page">The Transformer</li></ol></nav>
+  <div class="p-hero-grid">
+    <div>
+      <span class="p-label">A Salesforce app</span>
+      <h1>Every sender's file. <span class="gt">One standard format.</span></h1>
+      <p class="lead">Suppliers, partners and platforms all send you the same kind of data, each in their own layout. The Transformer for Salesforce brings CSV file transformation into your org: map each layout once, and every later file in that layout runs itself.</p>
+      <div class="cta"><a class="btn btn-primary" href="mailto:info@deepschemalabs.com?subject=The%20Transformer%20demo%20request">Book a demo &rarr;</a><a class="btn btn-ghost" href="#see-the-difference">See the difference</a></div>
+      <div class="trust"><span>Runs inside your Salesforce org</span><span>No external servers</span><span>People approve every new mapping</span></div>
+    </div>
+    <figure class="visual">
+      <svg viewBox="0 0 560 400" role="img" aria-labelledby="hero-t">
+        <title id="hero-t">Files in different layouts converted into one standard table by The Transformer for Salesforce</title>
+        <defs>
+          <linearGradient id="txg" x1="0" x2="1"><stop offset="0" stop-color="#38BDF8"/><stop offset="1" stop-color="#818CF8"/></linearGradient>
+          <marker id="txa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#818CF8"/></marker>
+        </defs>
+        <g font-family="ui-monospace,Menlo,monospace" font-size="10">
+          <g transform="rotate(-4 120 80)">
+            <rect x="18" y="28" width="206" height="104" rx="10" fill="#111B30" stroke="#2A3958"/>
+            <text x="32" y="48" fill="#94A3B8" font-weight="700">northwind_nov.csv</text>
+            <text x="32" y="66" fill="#64748B">Northwind Parts - Invoice…</text>
+            <text x="32" y="82" fill="#E2E8F0">Inv No,Cust Ref,Inv Date</text>
+            <text x="32" y="98" fill="#94A3B8">A-1001,C-204,03/11/2026</text>
+            <text x="32" y="114" fill="#64748B">End of report</text>
+          </g>
+          <g transform="rotate(3 140 200)">
+            <rect x="38" y="150" width="206" height="90" rx="10" fill="#111B30" stroke="#2A3958"/>
+            <text x="52" y="170" fill="#94A3B8" font-weight="700">supplier_b.txt</text>
+            <text x="52" y="190" fill="#E2E8F0">document_id|customer|…</text>
+            <text x="52" y="206" fill="#94A3B8">78120|C-204|2026-11-12</text>
+            <text x="52" y="222" fill="#94A3B8">78121|C-455|2026-11-18</text>
+          </g>
+          <g transform="rotate(-2 120 320)">
+            <rect x="18" y="262" width="206" height="100" rx="10" fill="#111B30" stroke="#2A3958"/>
+            <text x="32" y="282" fill="#94A3B8" font-weight="700">carrier_report.tsv</text>
+            <text x="32" y="300" fill="#64748B">Report generated 01 Dec</text>
+            <text x="32" y="318" fill="#E2E8F0">Ref    Acct    Charged</text>
+            <text x="32" y="334" fill="#94A3B8">R-77   C-204   (12.40)</text>
+            <text x="32" y="350" fill="#64748B">Total  ...</text>
+          </g>
+        </g>
+        <path d="M250 90 C285 90 285 200 318 200" fill="none" stroke="url(#txg)" stroke-width="2" stroke-dasharray="5 5"/>
+        <path d="M262 198 L318 200" fill="none" stroke="url(#txg)" stroke-width="2" stroke-dasharray="5 5"/>
+        <path d="M250 312 C285 312 285 200 318 200" fill="none" stroke="url(#txg)" stroke-width="2" stroke-dasharray="5 5"/>
+        <circle cx="334" cy="200" r="22" fill="#0B1222" stroke="url(#txg)" stroke-width="2.5"/>
+        <path d="M324 194h18l-5-5M344 206h-18l5 5" fill="none" stroke="#E2E8F0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M358 200 L382 200" stroke="#818CF8" stroke-width="2.5" marker-end="url(#txa)"/>
+        <g font-family="Inter,system-ui,sans-serif" font-size="10">
+          <rect x="388" y="96" width="160" height="208" rx="12" fill="#0E1A30" stroke="url(#txg)" stroke-width="1.5"/>
+          <text x="402" y="120" fill="#E2E8F0" font-weight="700" font-size="11">Standard format</text>
+          <rect x="400" y="132" width="136" height="22" rx="5" fill="#1E2A47"/>
+          <text x="406" y="147" fill="#7DD3FC" font-weight="600" font-size="9">Invoice · Customer · Amount</text>
+          <g fill="#CBD5E1">
+            <text x="406" y="174">A-1001 · C-204 · 1250.00</text>
+            <text x="406" y="198">A-1002 · C-317 · -85.50</text>
+            <text x="406" y="222">78120 · C-204 · 640.00</text>
+            <text x="406" y="246">78121 · C-455 · -42.75</text>
+          </g>
+          <g stroke="#1C2740"><path d="M400 182h136M400 206h136M400 230h136"/></g>
+          <circle cx="410" cy="278" r="7" fill="#22C55E" opacity=".2"/><path d="M406 278l3 3 5-6" stroke="#4ADE80" stroke-width="1.8" fill="none"/>
+          <text x="424" y="282" fill="#94A3B8">Every row checked</text>
+        </g>
+      </svg>
+    </figure>
+  </div>
+</div></section>
+
+<section class="sec-alt" id="problem"><div class="wrap">
+  <div class="head prose">
+    <div class="kicker">The problem</div>
+    <h2>The same data, a different layout every time</h2>
+    <p>One sender calls it "Account code". Another calls it "Contract-No". A third puts seven title lines above the header and a page of notes below the last row.</p>
+    <p>So every period, someone opens each file, deletes the extra lines, renames the columns, fixes the dates and checks the totals. Then they do it all again next time.</p>
+  </div>
+  <div class="g3">
+    <div class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div><h3>It takes skilled people away</h3><p>from work that needs them.</p></div>
+    <div class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3 2 21h20L12 3zM12 10v5M12 18v.5"/></svg></div><h3>It invites mistakes</h3><p>that surface only after the data is loaded.</p></div>
+    <div class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a7 7 0 0 0-4 12.7V19h8v-3.3A7 7 0 0 0 12 3zM9 22h6"/></svg></div><h3>It lives in one person's head</h3><p>and stops when they are away.</p></div>
+  </div>
+</div></section>
+
+<section id="how-it-works"><div class="wrap">
+  <div class="head"><div class="kicker">How it works</div><h2>Map once. Approve once. Done.</h2></div>
+  <ol class="steps">
+    <li><h3>Drop</h3><p>Put files in a Salesforce Files library, upload them in the app, or send them from another system.</p></li>
+    <li><h3>Recognise</h3><p>The Transformer identifies each file's layout and leaves out title lines, totals and notes.</p></li>
+    <li><h3>Transform</h3><p>Columns, dates, amounts and codes are converted to your standard format and checked row by row.</p></li>
+    <li><h3>Deliver</h3><p>The finished file lands in the library you choose. Any rejected rows go into a separate error file, each with its reason.</p></li>
+  </ol>
+  <div class="row" style="margin-top:56px">
+    <div>
+      <h3>What about a layout it hasn't seen?</h3>
+      <p>The file waits while someone maps it and an approver signs it off. The waiting files then run automatically, and so does every later file in that layout.</p>
+    </div>
+    <figure class="visual flow-anim">
+      <svg viewBox="0 0 520 250" role="img" aria-labelledby="flow-t">
+        <title id="flow-t">A file with a known layout runs straight through. A file with a new layout waits for mapping and approval, then runs automatically.</title>
+        <defs><marker id="fa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#64748B"/></marker></defs>
+        <g font-family="Inter,system-ui,sans-serif" font-size="12" text-anchor="middle">
+          <rect x="10" y="95" width="100" height="56" rx="12" fill="#111B30" stroke="#2A3958"/><text x="60" y="120" fill="#E2E8F0" font-weight="600">New file</text><text x="60" y="137" fill="#94A3B8" font-size="11">arrives</text>
+          <path d="M110 123h38" stroke="#64748B" stroke-width="2" marker-end="url(#fa)"/>
+          <path d="M200 83 252 123 200 163 148 123z" fill="#111B30" stroke="#818CF8"/><text x="200" y="120" fill="#E2E8F0" font-weight="600">Known</text><text x="200" y="135" fill="#E2E8F0" font-weight="600">layout?</text>
+          <path d="M252 123h120" stroke="#38BDF8" stroke-width="2.5" marker-end="url(#fa)"/><text x="312" y="114" fill="#7DD3FC" font-size="11">yes</text>
+          <rect x="376" y="95" width="134" height="56" rx="12" fill="#0E1A30" stroke="#38BDF8"/><text x="443" y="120" fill="#E2E8F0" font-weight="600">Transformed</text><text x="443" y="137" fill="#94A3B8" font-size="11">automatically</text>
+          <path d="M200 163v30" stroke="#64748B" stroke-width="2" marker-end="url(#fa)"/><text x="214" y="183" fill="#94A3B8" font-size="11" text-anchor="start">no</text>
+          <rect x="120" y="197" width="160" height="44" rx="12" fill="#111B30" stroke="#FBBF24" stroke-dasharray="4 3"/><text x="200" y="217" fill="#E2E8F0" font-weight="600">Mapped once</text><text x="200" y="232" fill="#FDE68A" font-size="11">and approved by a person</text>
+          <path d="M280 219 C 360 219 420 200 436 156" fill="none" stroke="#38BDF8" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#fa)" class="pulse"/>
+          <text x="443" y="40" fill="#94A3B8" font-size="11">Every later file</text><text x="443" y="55" fill="#94A3B8" font-size="11">in that layout</text>
+          <path d="M443 62v28" stroke="#38BDF8" stroke-width="2" marker-end="url(#fa)" class="pulse"/>
+        </g>
+      </svg>
+    </figure>
+  </div>
+</div></section>
+
+<section class="sec-alt" id="see-the-difference"><div class="wrap">
+  <div class="head"><div class="kicker">Before and after</div><h2>See the difference</h2><p class="sub">Two suppliers. Two layouts. One clean result.</p></div>
+  <div id="tx-demo">
+    <fieldset class="tx-controls" style="border:0">
+      <legend class="note" style="margin:0 0 10px;width:100%">Choose a supplier file:</legend>
+      <label><input type="radio" name="tx-src" value="a"> Supplier A</label>
+      <label><input type="radio" name="tx-src" value="b"> Supplier B</label>
+      <label><input type="radio" name="tx-src" value="both" checked> Both</label>
+      <button class="btn btn-primary" type="button" data-transform>Transform &rarr;</button>
+    </fieldset>
+    <div class="tx-demo">
+      <div>
+        <div class="tx-file on" data-src="a"><h3>Supplier A sends:</h3>
+<pre class="code"><span class="junk">Northwind Parts - Monthly Invoice Extract</span>
+<span class="junk">Period:,01/11/2026 to 30/11/2026</span>
+
+<span class="t">Inv No,Cust Ref,Inv Date,Type,Net Amt</span>
+A-1001,C-204,03/11/2026,S,"$1,250.00"
+A-1002,C-317,09/11/2026,C,(85.50)
+<span class="junk">End of report</span></pre></div>
+        <div class="tx-file on" data-src="b"><h3>Supplier B sends:</h3>
+<pre class="code"><span class="t">document_id|customer|issued|kind|total_ex_tax</span>
+78120|C-204|2026-11-12|Sale|640.00
+78121|C-455|2026-11-18|Credit|-42.75</pre></div>
+      </div>
+      <div class="tx-out">
+        <h3>You get:</h3>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>Invoice</th><th>Customer</th><th>Date</th><th>Type</th><th>Amount</th></tr></thead>
+          <tbody>
+            <tr data-src="a"><td>A-1001</td><td>C-204</td><td>03/11/2026</td><td>Sale</td><td>1250.00</td></tr>
+            <tr data-src="a"><td>A-1002</td><td>C-317</td><td>09/11/2026</td><td>Credit</td><td>-85.50</td></tr>
+            <tr data-src="b"><td>78120</td><td>C-204</td><td>12/11/2026</td><td>Sale</td><td>640.00</td></tr>
+            <tr data-src="b"><td>78121</td><td>C-455</td><td>18/11/2026</td><td>Credit</td><td>-42.75</td></tr>
+          </tbody>
+        </table></div>
+        <p class="tx-status" data-status aria-live="polite"></p>
+      </div>
+    </div>
+    <p class="note">Illustrative data. Each input file produces its own output file in the same standard format; the rows are shown together here for comparison.</p>
+  </div>
+</div></section>
+
+<section id="benefits"><div class="wrap">
+  <div class="head"><div class="kicker">Benefits</div><h2>Why teams choose The Transformer</h2></div>
+  <div class="g3">
+    <div class="card"><h3>One format, whoever sent it</h3><p>The same columns, date style and number style every time, ready for the system that needs them.</p></div>
+    <div class="card"><h3>Work you do once</h3><p>Map a new layout one time. When a sender makes a small change, you start from the closest existing mapping instead of a blank page.</p></div>
+    <div class="card"><h3>People stay in control</h3><p>Suggested matches save time, but a person approves every new mapping before it is used.</p></div>
+    <div class="card"><h3>Every row accounted for</h3><p>See how many rows were read, written and rejected, and why each rejected row failed.</p></div>
+    <div class="card"><h3>Your data stays in Salesforce</h3><p>Files are read from and written to your own Salesforce libraries. Standard processing uses no external servers.</p></div>
+  </div>
+</div></section>
+
+<section class="sec-alt" id="features"><div class="wrap">
+  <div class="head"><div class="kicker">Features</div><h2>Everything you need, from inbox to insight</h2></div>
+  <div class="rows">
+    <div class="row">
+      <div><h3>Mapping Studio</h3><p>Drag source columns onto output fields, or do it from the keyboard. Confident matches are suggested for you, and a live preview shows the first 20 output rows as you work.</p></div>
+      <figure class="visual">
+        <svg viewBox="0 0 480 260" role="img" aria-labelledby="ms-t">
+          <title id="ms-t">Mapping Studio connecting source columns to output fields with a live preview</title>
+          <g font-family="Inter,system-ui,sans-serif" font-size="12">
+            <text x="20" y="28" fill="#94A3B8" font-size="11" font-weight="700" letter-spacing="1">SOURCE COLUMNS</text>
+            <text x="300" y="28" fill="#94A3B8" font-size="11" font-weight="700" letter-spacing="1">OUTPUT FIELDS</text>
+            <g fill="#111B30" stroke="#2A3958">
+              <rect x="20" y="42" width="150" height="34" rx="8"/><rect x="20" y="86" width="150" height="34" rx="8"/><rect x="20" y="130" width="150" height="34" rx="8"/><rect x="20" y="174" width="150" height="34" rx="8"/><rect x="20" y="218" width="150" height="34" rx="8"/>
+            </g>
+            <g fill="#E2E8F0"><text x="34" y="64">Inv No</text><text x="34" y="108">Cust Ref</text><text x="34" y="152">Inv Date</text><text x="34" y="196">Type</text><text x="34" y="240">Net Amt</text></g>
+            <g fill="#0E1A30" stroke="#38BDF8">
+              <rect x="300" y="42" width="160" height="34" rx="8"/><rect x="300" y="86" width="160" height="34" rx="8"/><rect x="300" y="130" width="160" height="34" rx="8"/><rect x="300" y="174" width="160" height="34" rx="8"/><rect x="300" y="218" width="160" height="34" rx="8"/>
+            </g>
+            <g fill="#E2E8F0"><text x="314" y="64">Invoice</text><text x="314" y="108">Customer</text><text x="314" y="152">Date</text><text x="314" y="196">Type</text><text x="314" y="240">Amount</text></g>
+            <g fill="#7DD3FC" font-size="10"><text x="400" y="152">dd/MM/yyyy</text><text x="384" y="196">S→Sale, C→Credit</text><text x="412" y="240">(x) → -x</text></g>
+            <g fill="none" stroke="#818CF8" stroke-width="2"><path d="M170 59 C235 59 235 59 300 59"/><path d="M170 103 C235 103 235 103 300 103"/><path d="M170 147 C235 147 235 147 300 147"/><path d="M170 191 C235 191 235 191 300 191"/><path d="M170 235 C235 235 235 235 300 235"/></g>
+            <g fill="#38BDF8"><circle cx="170" cy="59" r="4"/><circle cx="170" cy="103" r="4"/><circle cx="170" cy="147" r="4"/><circle cx="170" cy="191" r="4"/><circle cx="170" cy="235" r="4"/></g>
+          </g>
+        </svg>
+        <figcaption>Illustration with sample data</figcaption>
+      </figure>
+    </div>
+    <div class="row flip">
+      <div><h3>Job Monitor</h3><p>Follow every file live. Filter to problems, preview results, download the output and retry when needed.</p>
+        <ul class="ticks"><li><strong>Output Formats.</strong> Build your standard format from a sample file or from scratch. Set names, data types, required fields, date and number styles, and default values. Published formats are versioned, so a change never disturbs an existing integration.</li><li><strong>Library Channels.</strong> Connect an input library to an output library. New files are processed when they arrive.</li></ul></div>
+      <figure class="visual">
+        <svg viewBox="0 0 480 250" role="img" aria-labelledby="jm-t">
+          <title id="jm-t">Job Monitor listing processed files with status, rows and results</title>
+          <g font-family="Inter,system-ui,sans-serif" font-size="12">
+            <text x="20" y="30" fill="#E2E8F0" font-weight="700" font-size="14">Job Monitor</text>
+            <rect x="330" y="14" width="130" height="26" rx="13" fill="#111B30" stroke="#2A3958"/><text x="345" y="31" fill="#94A3B8" font-size="11">Filter: all files ▾</text>
+            <g fill="#94A3B8" font-size="10" font-weight="700" letter-spacing=".8"><text x="20" y="66">FILE</text><text x="210" y="66">STATUS</text><text x="320" y="66">ROWS</text><text x="390" y="66">REJECTED</text></g>
+            <path d="M20 76h440" stroke="#1C2740"/>
+            <g fill="#E2E8F0"><text x="20" y="102">northwind_nov.csv</text><text x="20" y="144">supplier_b.txt</text><text x="20" y="186">carrier_report.tsv</text><text x="20" y="228">partner_dec.csv</text></g>
+            <g font-size="11" font-weight="600">
+              <rect x="206" y="88" width="78" height="22" rx="11" fill="rgba(74,222,128,.15)"/><text x="219" y="103" fill="#86EFAC">Complete</text>
+              <rect x="206" y="130" width="78" height="22" rx="11" fill="rgba(74,222,128,.15)"/><text x="219" y="145" fill="#86EFAC">Complete</text>
+              <rect x="206" y="172" width="96" height="22" rx="11" fill="rgba(251,191,36,.15)"/><text x="216" y="187" fill="#FDE68A">Needs mapping</text>
+              <rect x="206" y="214" width="78" height="22" rx="11" fill="rgba(56,189,248,.15)"/><text x="217" y="229" fill="#7DD3FC">Running…</text>
+            </g>
+            <g fill="#CBD5E1"><text x="320" y="102">2</text><text x="320" y="144">2</text><text x="320" y="186">–</text><text x="320" y="228">…</text><text x="390" y="102">0</text><text x="390" y="144">0</text><text x="390" y="186">–</text><text x="390" y="228">…</text></g>
+            <g stroke="#1C2740"><path d="M20 118h440M20 160h440M20 202h440"/></g>
+          </g>
+        </svg>
+        <figcaption>Illustration with sample data</figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="g4" style="margin-top:72px">
+    <div class="card"><h3>Ready-made transformations</h3><p>Reformat dates, clean up amounts, translate codes, join columns, fill in blanks and add fixed values. There are 14 built-in functions, with no code to write.</p></div>
+    <div class="card"><h3>Reports and dashboard</h3><p>Start with a ready-made dashboard and 12 reports covering volumes, amounts, exceptions and mappings. Adapt them with the standard Salesforce report builder.</p></div>
+    <div class="card"><h3>Built to connect</h3><p>Send files and check results through Salesforce Flow, Apex or REST. Platform events tell other processes when a job finishes or needs attention.</p></div>
+    <div class="card"><h3>Guided from day one</h3><p>A welcome tour, a checklist for each role and four sample files let your team try the whole process before using their own data.</p></div>
+  </div>
+</div></section>
+
+<section id="use-cases"><div class="wrap">
+  <div class="head"><div class="kicker">Use cases</div><h2>If many senders send it, The Transformer can standardise it</h2></div>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Industry</th><th>Typical files in</th><th>One standard result</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Retail and wholesale</strong></td><td>Supplier price lists and stock files</td><td>A single catalogue import layout</td></tr>
+      <tr><td><strong>Logistics</strong></td><td>Carrier invoices and delivery reports</td><td>One charge format for reconciliation</td></tr>
+      <tr><td><strong>Insurance</strong></td><td>Broker bordereaux and claims extracts</td><td>One policy or claims load</td></tr>
+      <tr><td><strong>Financial advice</strong></td><td>Commission and fee statements from platforms, fund managers and insurers</td><td>One monthly upload file</td></tr>
+      <tr><td><strong>Payroll and HR</strong></td><td>Agency timesheets and benefit-provider files</td><td>One payroll input</td></tr>
+      <tr><td><strong>Partner sales</strong></td><td>Sales reports from resellers and distributors</td><td>One consistent sales report</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout"><strong>Don't see your industry?</strong> If you receive the same kind of data in different delimited layouts, it is worth a conversation. <a class="more" href="mailto:info@deepschemalabs.com?subject=The%20Transformer%20enquiry">Talk to us &rarr;</a></div>
+</div></section>
+
+<section class="sec-alt" id="roles"><div class="wrap split">
+  <div><div class="kicker">Roles</div><h2>Made for everyone who touches the file</h2></div>
+  <ul class="ticks">
+    <li><strong>Operations:</strong> drop files in, follow progress and collect the results.</li>
+    <li><strong>Mappers:</strong> teach the app each new layout, with a live preview to check the work.</li>
+    <li><strong>Approvers:</strong> review the result and approve or reject it before it is used.</li>
+    <li><strong>Administrators:</strong> set up formats, libraries and access without writing code.</li>
+    <li><strong>Developers and architects:</strong> connect other systems through Flow, Apex, REST and events.</li>
+  </ul>
+</div></section>
+
+<section id="security"><div class="wrap">
+  <div class="head"><div class="kicker">Security</div><h2>Your files stay where your security already is</h2></div>
+  <div class="g3">
+    <div class="card"><h3>Inside your org</h3><p>Standard processing makes no calls to external services.</p></div>
+    <div class="card"><h3>Your access rules apply</h3><p>The app works with Salesforce object, field and sharing permissions, and with Files library membership.</p></div>
+    <div class="card"><h3>Separate roles</h3><p>Administrators, approvers, mappers and integration users each have their own permission set.</p></div>
+    <div class="card"><h3>Optional separation of duties</h3><p>You can stop the person who mapped a layout from approving it.</p></div>
+    <div class="card"><h3>A clear record</h3><p>See who approved each mapping, and what happened to each file.</p></div>
+    <div class="card"><h3>Retention you control</h3><p>Finished jobs and their output files are removed after a period you set, 90 days by default. Original input files are not deleted.</p></div>
+  </div>
+</div></section>
+
+<section class="sec-alt" id="getting-started"><div class="wrap">
+  <div class="head"><div class="kicker">Getting started</div><h2>Up and running in three steps</h2></div>
+  <ol class="steps">
+    <li><h3>Install the starter pack</h3><p>It adds a sample format, four sample mappings, and an inbox and outbox library.</p></li>
+    <li><h3>Turn on the background schedule</h3><p>It retries temporary failures and picks up anything missed.</p></li>
+    <li><h3>Drop in the sample files</h3><p>Watch them come out in one format, then set up your own.</p></li>
+  </ol>
+  <p class="note"><strong>Works with:</strong> Salesforce Enterprise, Unlimited, Performance and Developer editions, using Lightning Experience and Salesforce Files.</p>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <div class="head"><div class="kicker">FAQ</div><h2>Frequently asked questions</h2></div>
+  <div class="faq">
+    <details><summary>What is The Transformer?</summary><p>The Transformer is a Salesforce app that converts files from many senders, each with its own layout, into one standard format. You map each layout once, and later files in that layout are transformed automatically.</p></details>
+    <details><summary>Which file types can it read?</summary><p>It reads delimited text files: CSV, tab-separated and pipe-separated. Excel workbooks need to be saved as CSV first.</p></details>
+    <details><summary>How do I combine CSV files that have different columns?</summary><p>Create one output format with the columns you need, then map each file layout to it once. Every file then comes out with the same columns, so the results can be loaded or reported on together.</p></details>
+    <details><summary>What happens when a sender changes their layout?</summary><p>The file waits for a quick review instead of being processed incorrectly. If the new layout is close to one you already have, the app starts from that mapping, so there is usually less to do.</p></details>
+    <details><summary>Do I need to write code?</summary><p>No. Formats, mappings and library connections are all set up on screen. Developers can use Flow, Apex and REST if you want to connect other systems.</p></details>
+    <details><summary>Does our data leave Salesforce?</summary><p>Not in standard use. Files are read, processed and stored in your own Salesforce org. If your team chooses to add its own integration, that integration controls where its data goes.</p></details>
+    <details><summary>What happens to rows with errors?</summary><p>They go into a separate error file that gives the reason for each one, while the valid rows are still delivered. If too many rows fail, the whole file is stopped so you can check it.</p></details>
+    <details><summary>Is there a file size limit?</summary><p>The default limit is 5 MB per file. Administrators can change it within Salesforce platform limits, and larger files can be split.</p></details>
+    <details><summary>Is it only for financial services?</summary><p>No. It works for any team that receives the same kind of data in different layouts. Commission statements are simply the worked example included with the app.</p></details>
+    <details><summary>How much does it cost?</summary><p>Pricing depends on your needs. Contact us and we will recommend an option.</p></details>
+  </div>
+  <p class="note"><a class="more" href="mailto:info@deepschemalabs.com?subject=The%20Transformer%20pricing">Request pricing &rarr;</a></p>
+</div></section>
+
+<section><div class="wrap"><div class="band">
+  <h2>See your own files transformed</h2>
+  <p class="sub">Bring two or three sample files from different senders, with any sensitive data removed. We'll show you how they become one standard format.</p>
+  <div class="cta" style="justify-content:center"><a class="btn btn-primary" href="mailto:info@deepschemalabs.com?subject=The%20Transformer%20demo%20request">Book a demo</a><a class="btn btn-ghost" href="mailto:info@deepschemalabs.com">Email us</a></div>
+</div>
+<p class="legal"><strong>The Transformer for Salesforce.</strong> Every sender's file. One standard format. Salesforce is a trademark of Salesforce, Inc. The Transformer is an independent product and is not endorsed by Salesforce.</p>
+</div></section>
+</main>
+<footer>
+  <div class="wrap foot">
+    <a class="brand" href="/"><img src="/assets/logo.svg" alt="" width="30" height="30">Deep Schema Labs</a>
+    <nav aria-label="Footer"><a href="/products.html">Products</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="mailto:info@deepschemalabs.com">info@deepschemalabs.com</a></nav>
+    <span>&copy; <span id="y">2026</span> Deep Schema Labs</span>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

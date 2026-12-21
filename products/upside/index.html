@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Upside: Sales Commissions inside Dynamics 365 Sales</title>
+<meta name="description" content="Commission plans, approvals and live &quot;what will I earn?&quot; previews, built natively into Dynamics 365 Sales. Every number shows its math.">
+<link rel="canonical" href="https://deepschemalabs.com/products/upside/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Deep Schema Labs">
+<meta property="og:title" content="Commissions your reps can see, check and trust, inside Dynamics 365">
+<meta property="og:description" content="Upside calculates commission from your Dynamics 365 opportunities and shows reps the math behind every number. No integration.">
+<meta property="og:url" content="https://deepschemalabs.com/products/upside/">
+<meta property="og:image" content="https://deepschemalabs.com/assets/og/upside.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Upside: Commissions for Dynamics 365 Sales">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070B14">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/product.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Upside: Commissions for Dynamics 365 Sales",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web (Microsoft Dynamics 365 / Dataverse)",
+  "description": "Native sales commission and incentive app for Dynamics 365 Sales: plan templates, tiers, splits, SPIFFs, approvals, and live earnings previews with every calculation explained.",
+  "url": "https://deepschemalabs.com/products/upside/",
+  "image": "https://deepschemalabs.com/assets/og/upside.jpg",
+  "softwareVersion": "1.0.0",
+  "publisher": { "@type": "Organization", "name": "Deep Schema Labs", "url": "https://deepschemalabs.com/" }
+}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+{"@type":"ListItem","position":1,"name":"Home","item":"https://deepschemalabs.com/"},
+{"@type":"ListItem","position":2,"name":"Products","item":"https://deepschemalabs.com/products.html"},
+{"@type":"ListItem","position":3,"name":"Upside","item":"https://deepschemalabs.com/products/upside/"}]}
+</script>
+<!-- FAQ-JSONLD -->
+<script type="application/ld+json" data-faq>
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Do I need another server or subscription?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Upside is a Dynamics 365 (Dataverse) solution. Everything is stored and calculated in your own environment."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which Dynamics 365 apps do I need?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Dynamics 365 Sales (Professional or Enterprise), or any Dataverse environment with the Opportunity table."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can we pay on margin instead of revenue?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Pay on revenue, gross margin (any currency field on the opportunity) or deal count."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What happens if a deal is reopened after it was paid?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The paid line stays as it was, and Upside adds a negative adjustment line (a clawback) so the change is visible."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can reps see each other's commission?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Reps see only their own lines. The team leaderboard is for managers and admins, and it can hide amounts."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do previews change anything?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Previews and the simulator are worked out in the browser. Nothing is saved."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can a manager earn on their team's deals?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Not yet. Today you can add a manager as a split on a deal."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can we import historical deals?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Add the won opportunities, assign people to plans, and recalculate any date range of up to 400 days at a time."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is there an API?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Upside tables use the standard Dataverse Web API, and the ups_Recalculate action can be called from Power Automate."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What if a user's licence lapses?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "They can't open the app, but their commission is still calculated correctly, so payroll isn't affected."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What currencies are supported?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Any currency. Each plan has one currency; use one plan per currency for multi-currency teams."
+   }
+  }
+ ]
+}
+</script>
+<style>
+body.product-page{--p1:#7FE0A6;--p2:#3B9BF0}
+.math{list-style:none;counter-reset:m;display:grid;gap:10px;margin:0;padding:0}
+.math li{counter-increment:m;display:flex;gap:14px;align-items:baseline;background:#0A1222;border:1px solid var(--line);border-radius:10px;padding:12px 16px;font-size:15px;color:var(--muted)}
+.math li::before{content:counter(m);flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;color:#06101C;background:var(--pgrad)}
+.math li b{color:var(--text)}
+.mathcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.mathcard header{position:static;background:none;backdrop-filter:none;border:0;display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;font-size:14px;color:var(--muted)}
+.mathcard header b{color:var(--text);font-size:16px}
+.qbtn{margin-top:14px;display:inline-block;font-size:13px;font-weight:600;color:var(--p2);border:1px solid color-mix(in srgb,var(--p2) 40%,transparent);padding:6px 12px;border-radius:999px}
+.tpl{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tpl .card h3{font-size:17px}
+@media (max-width:960px){.tpl{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.tpl{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="product-page">
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="/"><img src="/assets/logo.svg" alt="" width="30" height="30">Deep Schema Labs</a>
+    <button class="menu" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+    <nav class="links" aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/products.html" class="active">Products</a>
+      <a href="/about.html">About</a>
+      <a class="btn btn-primary" href="/contact.html">Contact us</a>
+    </nav>
+  </div>
+</header>
+<div class="subnav"><div class="wrap">
+  <strong>Upside</strong>
+  <nav aria-label="On this page"><a href="#feature-show-the-math">Show the math</a><a href="#feature-earnings-preview">Earnings Preview</a><a href="#feature-plans">Plans</a><a href="#how-it-works">How it works</a><a href="#security">Security</a><a href="#faq">FAQ</a></nav>
+  <a class="btn btn-primary" href="mailto:info@deepschemalabs.com?subject=Upside%20demo%20request">Request a demo</a>
+</div></div>
+<main id="main">
+
+<section class="p-hero" id="hero"><div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/products.html">Products</a></li><li aria-current="page">Upside</li></ol></nav>
+  <div class="p-hero-grid">
+    <div>
+      <span class="p-label">Built for Dynamics 365 Sales</span>
+      <h1>Commissions your reps can <span class="gt">see, check and trust.</span></h1>
+      <p class="lead">Upside runs inside Dynamics 365 Sales. Commission is calculated from your opportunities as they are won, every number shows its math, and reps see what an open deal would pay before they close it.</p>
+      <div class="cta"><a class="btn btn-primary" href="mailto:info@deepschemalabs.com?subject=Upside%20demo%20request">Request a demo &rarr;</a><a class="btn btn-ghost" href="#feature-show-the-math">See the math</a></div>
+      <div class="trust"><span>Installs as a native Dynamics 365 solution</span><span>Your data never leaves your environment</span></div>
+    </div>
+    <figure class="visual">
+      <svg viewBox="0 0 560 420" role="img" aria-labelledby="h-t">
+        <title id="h-t">The Upside "My earnings" screen: earned, approved and paid this period, a quota progress bar with tier marks, and open deals showing what they would pay if they closed today</title>
+        <defs><linearGradient id="ug" x1="0" x2="1"><stop offset="0" stop-color="#3B9BF0"/><stop offset="1" stop-color="#7FE0A6"/></linearGradient></defs>
+        <g font-family="Inter,system-ui,sans-serif" font-size="11">
+          <text x="20" y="34" fill="#E2E8F0" font-size="16" font-weight="700">My earnings</text><text x="430" y="34" fill="#94A3B8">This quarter ▾</text>
+          <g>
+            <rect x="20" y="50" width="164" height="70" rx="12" fill="#111B30" stroke="#2A3958"/><text x="36" y="74" fill="#94A3B8">Earned</text><text x="36" y="104" fill="#E2E8F0" font-size="22" font-weight="700">$11,840</text>
+            <rect x="198" y="50" width="164" height="70" rx="12" fill="#111B30" stroke="#2A3958"/><text x="214" y="74" fill="#94A3B8">Approved</text><text x="214" y="104" fill="#E2E8F0" font-size="22" font-weight="700">$9,600</text>
+            <rect x="376" y="50" width="164" height="70" rx="12" fill="#111B30" stroke="#2A3958"/><text x="392" y="74" fill="#94A3B8">Paid</text><text x="392" y="104" fill="#7FE0A6" font-size="22" font-weight="700">$7,200</text>
+          </g>
+          <text x="20" y="152" fill="#E2E8F0" font-weight="600" font-size="12">Quota attainment 80%</text><text x="540" y="152" fill="#7FE0A6" text-anchor="end" font-weight="600">$30,000 more to reach 12%</text>
+          <rect x="20" y="162" width="520" height="12" rx="6" fill="#1C2740"/><rect x="20" y="162" width="277" height="12" rx="6" fill="url(#ug)"/>
+          <g stroke="#E2E8F0" stroke-width="2"><path d="M347 158v20M434 158v20"/></g>
+          <g fill="#94A3B8" font-size="10" text-anchor="middle"><text x="347" y="192">100%</text><text x="434" y="192">150%</text></g>
+          <text x="20" y="224" fill="#94A3B8" font-size="10" font-weight="700" letter-spacing="1">OPEN DEALS</text><text x="540" y="224" fill="#94A3B8" font-size="10" font-weight="700" letter-spacing="1" text-anchor="end">IF IT CLOSES TODAY</text>
+          <g>
+            <rect x="20" y="234" width="520" height="50" rx="10" fill="#0F2A1E" stroke="#7FE0A6" stroke-opacity=".5"/>
+            <text x="36" y="256" fill="#E2E8F0" font-weight="600" font-size="12">Contoso – platform renewal</text><text x="36" y="273" fill="#94A3B8">$40,000</text>
+            <rect x="214" y="250" width="74" height="20" rx="5" fill="#7FE0A6"/><text x="222" y="264" fill="#05261A" font-weight="800" font-size="10">TIER BOOST</text>
+            <text x="524" y="266" fill="#7FE0A6" text-anchor="end" font-size="15" font-weight="700">+$4,000</text>
+          </g>
+          <g>
+            <rect x="20" y="292" width="520" height="50" rx="10" fill="#111B30" stroke="#2A3958"/>
+            <text x="36" y="314" fill="#E2E8F0" font-weight="600" font-size="12">Fabrikam – new logo</text><text x="36" y="331" fill="#94A3B8">$18,000</text>
+            <rect x="190" y="308" width="52" height="20" rx="5" fill="#3B9BF0"/><text x="199" y="322" fill="#04172C" font-weight="800" font-size="10">BONUS</text>
+            <text x="524" y="324" fill="#E2E8F0" text-anchor="end" font-size="15" font-weight="700">+$1,940</text>
+          </g>
+          <g>
+            <rect x="20" y="350" width="520" height="50" rx="10" fill="#111B30" stroke="#2A3958"/>
+            <text x="36" y="372" fill="#E2E8F0" font-weight="600" font-size="12">Tailspin – expansion</text><text x="36" y="389" fill="#94A3B8">$9,500</text>
+            <text x="524" y="382" fill="#E2E8F0" text-anchor="end" font-size="15" font-weight="700">+$760</text>
+          </g>
+        </g>
+      </svg>
+      <figcaption>Illustration with a fictional demo company</figcaption>
+    </figure>
+  </div>
+</div></section>
+
+<section class="sec-alt" id="problem"><div class="wrap">
+  <div class="head prose"><div class="kicker">The problem</div><h2>Commission spreadsheets cost you more than time</h2><p>Most Dynamics 365 Sales teams still run commission in Excel or in a separate tool that has to be synced. Either way, reps can't see how their pay was worked out, so they don't trust it.</p>
+    <div class="stat"><b>74%</b><p>of sales reps don't trust how their pay is calculated, according to Salesforce's <a href="https://www.salesforce.com/en-us/wp-content/uploads/sites/4/documents/Sales/Salesforce-Trends-in-Sales-Compensation-Report.pdf" rel="noopener" target="_blank"><cite>Trends in Sales Compensation</cite> report</a>.</p></div>
+  </div>
+  <div class="g3">
+    <div class="card"><h3>The black box</h3><p>Reps get a total at month end and no explanation. So they keep their own spreadsheets to check it, and every disagreement becomes an email thread.</p></div>
+    <div class="card"><h3>Payday surprises</h3><p>Reps don't know what a deal is worth until it's paid. They can't see that one more deal would put them in the accelerator tier, so it doesn't change how they sell.</p></div>
+    <div class="card"><h3>One more system</h3><p>Standalone commission tools mean a data sync, a security review, another login and an implementation project, all for numbers that already live in Dynamics 365.</p></div>
+  </div>
+</div></section>
+
+<section id="solution"><div class="wrap">
+  <div class="head"><div class="kicker">The solution</div><h2>Commission that lives where your deals live</h2><p class="sub">Upside is a Dynamics 365 Sales app, not another system to connect. Pick a plan template, add your people and quotas, and Upside calculates commission automatically whenever a deal is won, lost, reopened or changed.</p></div>
+  <div class="g4">
+    <div class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></div><h3>Show the math</h3><p>Every commission line explains itself in plain English, step by step.</p></div>
+    <div class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></div><h3>Earnings Preview</h3><p>Reps see what every open deal pays if it closes today.</p></div>
+    <div class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div><h3>Live in minutes</h3><p>Six templates and a five-step setup wizard. No implementation project.</p></div>
+    <div class="card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div><h3>Native and private</h3><p>Runs in your Dataverse environment with your security roles. No external service.</p></div>
+  </div>
+</div></section>
+
+<section class="sec-alt" id="feature-show-the-math"><div class="wrap row">
+  <div>
+    <div class="kicker">Show the math</div>
+    <h2>Every number explains itself</h2>
+    <p class="sub">Open any commission line and Upside lists exactly how it was worked out: the credited amount, the split, the tier reached, the rate, any cap, any bonus.</p>
+    <p class="sub">Something still looks wrong? Reps click <strong>Question this</strong> on the line. The question goes straight to their manager or admin, and the answer comes back in the app.</p>
+    <ul class="ticks"><li>Fewer "why is my commission this?" emails</li><li>No shadow spreadsheets</li><li>Finance can audit any payout line by line</li></ul>
+  </div>
+  <figure>
+    <div class="mathcard">
+      <header><b>Contoso – platform renewal</b><span>Commission $2,650</span></header>
+      <ol class="math">
+        <li><span>Credited amount: <b>$40,000 × 50% split = $20,000.</b></span></li>
+        <li><span>Period total reached <b>$160,000</b>, which is <b>107%</b> of the $150,000 quota.</span></li>
+        <li><span>Tier "100% of quota and up" pays <b>12%</b>.</span></li>
+        <li><span>Commission: <b>$20,000 × 12% = $2,400.</b></span></li>
+        <li><span>New-logo SPIFF: <b>$500 × 50% = $250.</b></span></li>
+      </ol>
+      <span class="qbtn">Question this</span>
+    </div>
+    <figcaption>Example as shown in the app</figcaption>
+  </figure>
+</div></section>
+
+<section id="feature-earnings-preview"><div class="wrap row flip">
+  <div>
+    <div class="kicker">Earnings Preview</div>
+    <h2>Know what a deal is worth before you close it</h2>
+    <p class="sub">Every open opportunity shows <strong>"If it closes today"</strong>: the extra commission the rep would earn if it were won now. That includes any accelerator it would unlock on deals they have already won.</p>
+    <ul class="ticks">
+      <li><strong>TIER BOOST</strong> marks deals that would move a rep into a higher tier.</li>
+      <li><strong>BONUS</strong> marks deals that qualify for a SPIFF.</li>
+      <li>A progress bar shows quota attainment, with the tier marks on it, and says exactly what's needed next, for example <em>"$30,000 more to reach 12%."</em></li>
+      <li>The same preview appears <strong>on the opportunity form</strong>, next to the deal.</li>
+    </ul>
+    <div class="callout"><strong>Why it matters:</strong> your plan only changes behavior if reps can see it while they sell.</div>
+  </div>
+  <figure class="visual">
+    <svg viewBox="0 0 460 300" role="img" aria-labelledby="p-t">
+      <title id="p-t">Illustrative payout curve for a quota accelerator plan: commission rises faster above 100% and again above 150% of quota</title>
+      <defs><linearGradient id="pc" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#7FE0A6" stop-opacity=".3"/><stop offset="1" stop-color="#7FE0A6" stop-opacity="0"/></linearGradient></defs>
+      <g font-family="Inter,system-ui,sans-serif" font-size="11">
+        <text x="20" y="26" fill="#E2E8F0" font-weight="700" font-size="13">Payout curve: quota accelerator</text>
+        <rect x="222" y="40" width="94" height="210" fill="#3B9BF0" opacity=".06"/><rect x="316" y="40" width="124" height="210" fill="#7FE0A6" opacity=".07"/>
+        <path d="M40 250 L222 196 L316 140 L440 46 L440 250Z" fill="url(#pc)"/>
+        <path d="M40 250 L222 196 L316 140 L440 46" fill="none" stroke="#7FE0A6" stroke-width="3" stroke-linejoin="round"/>
+        <g stroke="#475569" stroke-dasharray="3 4"><path d="M222 40v210M316 40v210"/></g>
+        <path d="M40 250h400M40 40v210" stroke="#334155"/>
+        <g fill="#94A3B8" text-anchor="middle"><text x="40" y="268">0%</text><text x="222" y="268">100%</text><text x="316" y="268">150%</text><text x="440" y="268">200%</text><text x="240" y="290">Quota attainment</text></g>
+        <g fill="#CBD5E1"><text x="96" y="214">Base rate</text><text x="230" y="58">12%</text><text x="328" y="58">Higher rate</text></g>
+        <text x="26" y="150" fill="#94A3B8" transform="rotate(-90 26 150)" text-anchor="middle">Commission</text>
+        <circle cx="198" cy="203" r="6" fill="#0B1222" stroke="#3B9BF0" stroke-width="3"/>
+        <text x="150" y="182" fill="#93C5FD">You are here</text>
+      </g>
+    </svg>
+    <figcaption>Illustration. The plan editor shows this curve and a "what if" simulator.</figcaption>
+  </figure>
+</div></section>
+
+<section class="sec-alt" id="feature-plans"><div class="wrap">
+  <div class="head"><div class="kicker">Plans</div><h2>Real commission plans, without a consultant</h2><p class="sub">Start from a template and change it, or build your own. The plan editor gives you a plain-English summary, a payout curve chart and a "what if" simulator, so you can test a plan before anyone is paid on it.</p></div>
+  <div class="tpl">
+    <div class="card"><h3>Flat rate</h3><p>A simple % of every deal</p></div>
+    <div class="card"><h3>Quota accelerator</h3><p>Higher rates above 100% and 150% of quota</p></div>
+    <div class="card"><h3>Graduated tiers</h3><p>Each slice of revenue paid at its own rate</p></div>
+    <div class="card"><h3>Margin based</h3><p>Paying on gross profit instead of revenue</p></div>
+    <div class="card"><h3>New-logo bonus</h3><p>A fixed amount per deal, rising when a deal-count target is hit</p></div>
+    <div class="card"><h3>SPIFF contest</h3><p>Short-term bonuses for a product, deal type or date window</p></div>
+  </div>
+  <h3 style="margin:48px 0 0;font-size:20px">What plans can do</h3>
+  <div class="chips">
+    <span class="chip">Pay on revenue, gross margin or deal count</span><span class="chip">Monthly, quarterly or yearly periods, with any fiscal year start</span><span class="chip">Flat, graduated or retroactive tiers, by amount or % of quota</span><span class="chip">Deal splits between several people</span><span class="chip">Caps per deal and per period</span><span class="chip">SPIFFs filtered by deal size, deal type and dates</span><span class="chip">More than one plan per person</span>
+  </div>
+</div></section>
+
+<section id="feature-payouts"><div class="wrap split">
+  <div><div class="kicker">Payouts</div><h2>From closed deals to payroll in a few clicks</h2></div>
+  <ul class="ticks">
+    <li><strong>Approve</strong> lines in bulk, <strong>send back</strong> anything that needs another look, and <strong>mark paid</strong> when payroll confirms.</li>
+    <li><strong>Locked history:</strong> once a line is approved or paid it never changes. If a deal is reopened or changed later, Upside adds a separate adjustment line. Clawbacks are visible, never silent.</li>
+    <li><strong>Export CSV</strong> for payroll, one row per line with the full explanation.</li>
+    <li><strong>Printable statements</strong> for each person and period (save as PDF).</li>
+    <li><strong>Recalculate</strong> any date range after a plan or quota change.</li>
+  </ul>
+</div></section>
+
+<section class="sec-alt" id="feature-roles"><div class="wrap">
+  <div class="head"><div class="kicker">Roles</div><h2>One app, three views</h2></div>
+  <div class="g3">
+    <div class="card"><h3>For reps</h3><ul class="ticks"><li>My earnings: earned, approved and paid this period</li><li>Earnings Preview on every open deal</li><li>"Show the math" and "Question this" on every line</li><li>Share "deal won" cards to Microsoft Teams</li></ul></div>
+    <div class="card"><h3>For managers</h3><ul class="ticks"><li>Team leaderboard with attainment, plus a Hide amounts switch for screen sharing</li><li>Approve your team's lines</li><li>Answer your team's questions in one place</li></ul></div>
+    <div class="card"><h3>For sales ops and finance</h3><ul class="ticks"><li>Templates, plan editor, simulator and payout curve</li><li>People and quotas</li><li>Approvals, mark paid, CSV export, statements</li><li>Company settings and recalculation</li></ul></div>
+  </div>
+  <div class="callout"><strong>Make every win a moment.</strong> When a rep wins a deal, Upside offers a deal won card. They can copy a celebration message or share it straight to Microsoft Teams. The commission amount stays private unless the rep chooses to show it. Admins can switch win cards off.</div>
+</div></section>
+
+<section id="how-it-works"><div class="wrap">
+  <div class="head"><div class="kicker">How it works</div><h2>Live in five steps</h2></div>
+  <ol class="steps">
+    <li><h3>Install</h3><p>Add Upside to your Dynamics 365 environment as a native solution.</p></li>
+    <li><h3>Set up your company</h3><p>Name, currency, fiscal year.</p></li>
+    <li><h3>Pick a template</h3><p>Choose the one that matches how you pay today.</p></li>
+    <li><h3>Tune it</h3><p>Change the rates and tiers, and watch the payout curve and simulator update as you type.</p></li>
+    <li><h3>Add your people and quotas</h3><p>Go live. Upside calculates the current period straight away.</p></li>
+  </ol>
+  <p class="note">After that it runs itself: commission updates whenever an opportunity is won, lost, reopened or changed.</p>
+</div></section>
+
+<section class="sec-alt" id="native"><div class="wrap">
+  <div class="head"><div class="kicker">Native to Dynamics 365</div><h2>Why native beats "integrated"</h2></div>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th></th><th class="hl">Upside</th><th>Typical standalone commission tool</th></tr></thead>
+    <tbody>
+      <tr><td>Where it runs</td><td class="hl">Inside Dynamics 365 Sales</td><td>A separate web app</td></tr>
+      <tr><td>Data sync</td><td class="hl">None: it reads your opportunities directly</td><td>Connector or scheduled sync to set up and maintain</td></tr>
+      <tr><td>Login and access</td><td class="hl">Your existing Microsoft sign-in and security roles</td><td>Separate users and permissions</td></tr>
+      <tr><td>Customer data location</td><td class="hl">Your Dataverse environment only</td><td>The vendor's cloud</td></tr>
+      <tr><td>Setup</td><td class="hl">Templates + a 5-step wizard</td><td>Often an implementation project</td></tr>
+      <tr><td>Deal-level preview for reps</td><td class="hl">On every opportunity</td><td>Varies</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section id="security"><div class="wrap">
+  <div class="head"><div class="kicker">Security and privacy</div><h2>Secure by design, because there's nothing to send</h2></div>
+  <div class="g2">
+    <ul class="ticks">
+      <li><strong>Your data stays in your environment.</strong> Plans, quotas and commission lines are stored in your own Dataverse tables. Upside has no back-end service and no telemetry, and it makes no outbound calls.</li>
+      <li><strong>Standard security roles:</strong> Upside Admin, Upside Manager and Upside Rep. Reps see only their own commission; managers see their business unit; admins see everything.</li>
+      <li><strong>Lines belong to the payee,</strong> so Dataverse record-level security applies automatically.</li>
+      <li><strong>Only the server writes commission.</strong> Lines are created by a sandboxed Dataverse plug-in; reps can't edit them.</li>
+    </ul>
+    <ul class="ticks">
+      <li><strong>Full audit trail:</strong> turn on Dataverse auditing to log who approved what, and when.</li>
+      <li><strong>Optional field security</strong> for confidential quotas.</li>
+      <li><strong>Data residency:</strong> wherever your Dataverse environment is.</li>
+      <li>"Share to Teams" opens a Teams share link in the user's browser, with the text the user chose. It contains no amount unless they opt in, and admins can turn it off.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="sec-alt" id="accuracy"><div class="wrap split">
+  <div><div class="kicker">Accuracy</div><h2>Built to be checked</h2></div>
+  <ul class="ticks">
+    <li>The calculation rules are published in full, with worked examples, in the Calculation reference.</li>
+    <li>The engine in the browser and the engine on the server are tested against the <strong>same hand-calculated test cases</strong>, so a preview matches the line that is created later.</li>
+    <li>Rounding is defined (2 decimals, half away from zero), and lines always add up to the total exactly.</li>
+  </ul>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <div class="head"><div class="kicker">FAQ</div><h2>Frequently asked questions</h2></div>
+  <div class="faq">
+    <details><summary>Do I need another server or subscription?</summary><p>No. Upside is a Dynamics 365 (Dataverse) solution. Everything is stored and calculated in your own environment.</p></details>
+    <details><summary>Which Dynamics 365 apps do I need?</summary><p>Dynamics 365 Sales (Professional or Enterprise), or any Dataverse environment with the Opportunity table.</p></details>
+    <details><summary>Can we pay on margin instead of revenue?</summary><p>Yes. Pay on revenue, gross margin (any currency field on the opportunity) or deal count.</p></details>
+    <details><summary>What happens if a deal is reopened after it was paid?</summary><p>The paid line stays as it was, and Upside adds a negative adjustment line (a clawback) so the change is visible.</p></details>
+    <details><summary>Can reps see each other's commission?</summary><p>No. Reps see only their own lines. The team leaderboard is for managers and admins, and it can hide amounts.</p></details>
+    <details><summary>Do previews change anything?</summary><p>No. Previews and the simulator are worked out in the browser. Nothing is saved.</p></details>
+    <details><summary>Can a manager earn on their team's deals?</summary><p>Not yet. Today you can add a manager as a split on a deal.</p></details>
+    <details><summary>Can we import historical deals?</summary><p>Yes. Add the won opportunities, assign people to plans, and recalculate any date range of up to 400 days at a time.</p></details>
+    <details><summary>Is there an API?</summary><p>Yes. Upside tables use the standard Dataverse Web API, and the ups_Recalculate action can be called from Power Automate.</p></details>
+    <details><summary>What if a user's licence lapses?</summary><p>They can't open the app, but their commission is still calculated correctly, so payroll isn't affected.</p></details>
+    <details><summary>What currencies are supported?</summary><p>Any currency. Each plan has one currency; use one plan per currency for multi-currency teams.</p></details>
+  </div>
+</div></section>
+
+<section id="final-cta"><div class="wrap"><div class="band">
+  <h2>See your team's commission the way your reps will</h2>
+  <p class="sub">We'll walk you through a fictional sales team with real plans, and switch between the admin and rep views in one click.</p>
+  <div class="cta" style="justify-content:center"><a class="btn btn-primary" href="mailto:info@deepschemalabs.com?subject=Upside%20demo%20request">Request a demo</a><a class="btn btn-ghost" href="mailto:info@deepschemalabs.com?subject=Upside%20pricing">Request pricing</a></div>
+</div>
+<p class="legal">Upside is a calculation aid. Approve commission before paying it. Microsoft, Dynamics 365, Dataverse, Power Automate and Microsoft Teams are trademarks of the Microsoft group of companies. Upside is an independent product of Deep Schema Labs.</p>
+</div></section>
+</main>
+<footer>
+  <div class="wrap foot">
+    <a class="brand" href="/"><img src="/assets/logo.svg" alt="" width="30" height="30">Deep Schema Labs</a>
+    <nav aria-label="Footer"><a href="/products.html">Products</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="mailto:info@deepschemalabs.com">info@deepschemalabs.com</a></nav>
+    <span>&copy; <span id="y">2026</span> Deep Schema Labs</span>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

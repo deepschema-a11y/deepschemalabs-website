@@ -96,7 +96,7 @@ h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.025em;line-height:1.15;font-w
 /* footer */
 footer{border-top:1px solid var(--line);padding:48px 0;color:var(--muted);font-size:14px}
 .foot{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
-.foot nav{display:flex;gap:24px}
+.foot nav{display:flex;flex-wrap:wrap;gap:12px 24px}
 .foot a:hover{color:var(--text)}
 
 @media (max-width:860px){

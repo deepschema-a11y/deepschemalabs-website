@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Keel – Jira Cloud Health Check &amp; Safe Cleanup App</title>
+<meta name="description" content="Find unused custom fields, inactive workflows, broken and public filters, and Jira Cloud limit risks. Keel shows what is safe to remove, with proof. Read-only, runs on Atlassian Forge.">
+<link rel="canonical" href="https://deepschemalabs.com/products/keel/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Deep Schema Labs">
+<meta property="og:title" content="Keel – Clean up Jira without breaking it">
+<meta property="og:description" content="Find unused fields, inactive workflows, broken and public filters, and limit risks in Jira Cloud. Keel shows what is safe to remove, with proof.">
+<meta property="og:url" content="https://deepschemalabs.com/products/keel/">
+<meta property="og:image" content="https://deepschemalabs.com/assets/og/keel.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Keel – Instance Health &amp; Cleanup for Jira">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070B14">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/product.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Keel – Instance Health & Cleanup for Jira",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Jira Cloud (web)",
+  "description": "A read-only Jira Cloud app that finds unused custom fields, inactive workflows, unused schemes and screens, broken and public filters, and Jira Cloud limit risks, and shows what is safe to remove with evidence.",
+  "softwareVersion": "1.0",
+  "url": "https://deepschemalabs.com/products/keel/",
+  "image": "https://deepschemalabs.com/assets/og/keel.jpg",
+  "publisher": { "@type": "Organization", "name": "Deep Schema Labs", "url": "https://deepschemalabs.com/" }
+}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+{"@type":"ListItem","position":1,"name":"Home","item":"https://deepschemalabs.com/"},
+{"@type":"ListItem","position":2,"name":"Products","item":"https://deepschemalabs.com/products.html"},
+{"@type":"ListItem","position":3,"name":"Keel","item":"https://deepschemalabs.com/products/keel/"}]}
+</script>
+<!-- FAQ-JSONLD -->
+<script type="application/ld+json" data-faq>
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Does Keel delete or change anything in Jira?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Keel version 1 only reads your configuration. You make every change yourself in Jira, using the links Keel gives you."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What does \"Safe to act\" mean?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Keel checked every place it can see that could depend on the item (saved filters, the boards built on them, workflow rules, screens and schemes) and found nothing. If anything uses the item, or Keel could not fully read one of those places, the item is marked \"Needs review\" instead."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is there anything Keel can't see?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Keel can't read Jira Automation rules or settings inside other apps, such as ScriptRunner. If you use those heavily, check them before you delete a custom field. Deleted custom fields go to Jira's trash, where you can restore them for 60 days."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Where is my data stored?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "In Atlassian's Forge storage for your site. Keel does not send data outside Atlassian."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Who can use Keel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Only people with the \"Administer Jira\" global permission."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How long does a scan take?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Usually a few minutes. The scan runs in the background, so you can leave the page. On very large sites, a scan can stop at its 15-minute limit; Keel then shows what it read and marks nothing as safe that depends on the rest."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How often does Keel scan?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Every week, automatically. You can also scan at any time, for example after a cleanup session. You can turn the weekly scan off in Settings."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I tell Keel to ignore something I keep on purpose?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Open the item and select \"This is intentional\", with an optional note for other admins. It stops counting in your score and plan, and you can undo it at any time."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why does Keel's fields-per-project count differ from Jira's?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Keel estimates it from field contexts, while Jira counts fields in field configuration schemes. Use Keel's number as an early warning."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does Keel work with Jira Data Center or Server?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Keel is for Jira Cloud only."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I export the results?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. You can export any cleanup step, or any filtered list of findings, as a CSV file."
+   }
+  }
+ ]
+}
+</script>
+<style>
+body.product-page{--p1:#A78BFA;--p2:#22D3EE}
+.grades{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}
+.grade{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;color:var(--muted)}
+.grade b{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;font-size:15px;color:#0B1020;flex:none}
+@media (max-width:560px){.grades{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body class="product-page">
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="/"><img src="/assets/logo.svg" alt="" width="30" height="30">Deep Schema Labs</a>
+    <button class="menu" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+    <nav class="links" aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/products.html" class="active">Products</a>
+      <a href="/about.html">About</a>
+      <a class="btn btn-primary" href="/contact.html">Contact us</a>
+    </nav>
+  </div>
+</header>
+<div class="subnav"><div class="wrap">
+  <strong>Keel for Jira</strong>
+  <nav aria-label="On this page"><a href="#how-it-works">How it works</a><a href="#checks">Checks</a><a href="#score">Health score</a><a href="#security">Security</a><a href="#faq">FAQ</a></nav>
+  <a class="btn btn-primary" href="mailto:info@deepschemalabs.com?subject=Keel%20for%20Jira%20early%20access">Get early access</a>
+</div></div>
+<main id="main">
+
+<section class="p-hero" id="hero"><div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/products.html">Products</a></li><li aria-current="page">Keel</li></ol></nav>
+  <div class="p-hero-grid">
+    <div>
+      <span class="p-label">For Jira Cloud admins</span>
+      <h1>Clean up Jira <span class="gt">without breaking it</span></h1>
+      <p class="lead">Keel finds the unused fields, inactive workflows, broken filters and forgotten schemes in your Jira Cloud site. For every item, it shows what still depends on it, so you know what is safe to remove.</p>
+      <div class="cta"><a class="btn btn-primary" href="mailto:info@deepschemalabs.com?subject=Keel%20for%20Jira%20early%20access">Get early access &rarr;</a><a class="btn btn-ghost" href="#how-it-works">See how it works</a></div>
+      <div class="trust"><span>Read-only</span><span>Built on Atlassian Forge</span><span>Your data stays in Atlassian</span></div>
+    </div>
+    <figure class="visual">
+      <svg viewBox="0 0 560 420" role="img" aria-labelledby="h-t">
+        <title id="h-t">Keel overview showing a health score of 81 out of 100, the top five cleanup steps, a score trend, the limits radar and scores for each area</title>
+        <defs><linearGradient id="kg" x1="0" x2="1"><stop offset="0" stop-color="#A78BFA"/><stop offset="1" stop-color="#22D3EE"/></linearGradient>
+        <linearGradient id="ka" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#22D3EE" stop-opacity=".3"/><stop offset="1" stop-color="#22D3EE" stop-opacity="0"/></linearGradient></defs>
+        <g font-family="Inter,system-ui,sans-serif" font-size="11">
+          <rect x="16" y="16" width="190" height="200" rx="14" fill="#111B30" stroke="#2A3958"/>
+          <text x="32" y="42" fill="#94A3B8" font-size="10" font-weight="700" letter-spacing="1">HEALTH SCORE</text>
+          <circle cx="111" cy="128" r="58" fill="none" stroke="#1C2740" stroke-width="12"/>
+          <circle cx="111" cy="128" r="58" fill="none" stroke="url(#kg)" stroke-width="12" stroke-linecap="round" stroke-dasharray="295 365" transform="rotate(-90 111 128)"/>
+          <text x="111" y="138" fill="#F8FAFC" font-size="34" font-weight="800" text-anchor="middle">81</text>
+          <text x="111" y="204" fill="#94A3B8" text-anchor="middle">out of 100</text>
+          <rect x="218" y="16" width="326" height="200" rx="14" fill="#111B30" stroke="#2A3958"/>
+          <text x="234" y="42" fill="#94A3B8" font-size="10" font-weight="700" letter-spacing="1">TOP CLEANUP STEPS</text>
+          <g fill="#E2E8F0">
+            <text x="234" y="70">Delete 67 unused custom fields</text><text x="234" y="100">Fix 4 filters with invalid JQL</text><text x="234" y="130">Unshare 2 public dashboards</text><text x="234" y="160">Remove 9 inactive workflows</text><text x="234" y="190">Reassign 6 filters from leavers</text>
+          </g>
+          <g fill="#A78BFA" font-weight="700" text-anchor="end"><text x="528" y="70">+6</text><text x="528" y="100">+4</text><text x="528" y="130">+3</text><text x="528" y="160">+2</text><text x="528" y="190">+1</text></g>
+          <g stroke="#1C2740"><path d="M234 80h294M234 110h294M234 140h294M234 170h294"/></g>
+          <rect x="16" y="228" width="260" height="176" rx="14" fill="#111B30" stroke="#2A3958"/>
+          <text x="32" y="254" fill="#94A3B8" font-size="10" font-weight="700" letter-spacing="1">SCORE TREND</text>
+          <path d="M32 370 L72 360 L112 352 L152 330 L192 318 L232 296 L262 288 L262 390 L32 390Z" fill="url(#ka)"/>
+          <path d="M32 370 L72 360 L112 352 L152 330 L192 318 L232 296 L262 288" fill="none" stroke="#22D3EE" stroke-width="2.5" stroke-linejoin="round"/>
+          <circle cx="262" cy="288" r="4" fill="#22D3EE"/>
+          <rect x="288" y="228" width="256" height="176" rx="14" fill="#111B30" stroke="#2A3958"/>
+          <text x="304" y="254" fill="#94A3B8" font-size="10" font-weight="700" letter-spacing="1">LIMITS RADAR · FIELDS PER PROJECT</text>
+          <g>
+            <text x="304" y="284" fill="#E2E8F0">SUPPORT</text><rect x="304" y="292" width="224" height="8" rx="4" fill="#1C2740"/><rect x="304" y="292" width="198" height="8" rx="4" fill="#FB923C"/>
+            <text x="528" y="284" fill="#FDBA74" text-anchor="end" font-weight="600">622 / 700</text>
+            <text x="304" y="326" fill="#E2E8F0">MOBILE</text><rect x="304" y="334" width="224" height="8" rx="4" fill="#1C2740"/><rect x="304" y="334" width="128" height="8" rx="4" fill="#A78BFA"/>
+            <text x="528" y="326" fill="#94A3B8" text-anchor="end">401 / 700</text>
+            <text x="304" y="368" fill="#E2E8F0">WEB</text><rect x="304" y="376" width="224" height="8" rx="4" fill="#1C2740"/><rect x="304" y="376" width="74" height="8" rx="4" fill="#A78BFA"/>
+            <text x="528" y="368" fill="#94A3B8" text-anchor="end">233 / 700</text>
+          </g>
+        </g>
+      </svg>
+      <figcaption>Illustration with sample data from a made-up Jira site</figcaption>
+    </figure>
+  </div>
+</div></section>
+
+<section class="sec-alt" id="problem"><div class="wrap">
+  <div class="head prose"><div class="kicker">The problem</div><h2>Every Jira site collects clutter</h2><p>A few years in, most Jira sites carry hundreds of custom fields nobody fills in, copies of workflows from old experiments, schemes attached to nothing, and filters owned by people who have left. Cleaning it up is slow, and every deletion carries the same question: what will this break?</p></div>
+  <div class="g3">
+    <div class="card"><h3>It slows Jira down.</h3><p>Atlassian names too many custom fields as one of the biggest causes of poor Jira performance. Every unused field still shows up in search, field pickers and indexing.</p></div>
+    <div class="card"><h3>It hits hard limits.</h3><p>Since March 2026, Jira Cloud has enforced a limit of 700 fields per project, with more limits on workflows and statuses. Admins usually find out when Jira blocks a change.</p></div>
+    <div class="card"><h3>It hides risk.</h3><p>A filter shared publicly can expose issue data. A filter with broken JQL can quietly break the board built on it. Nobody notices until someone asks why.</p></div>
+  </div>
+</div></section>
+
+<section id="differentiators"><div class="wrap">
+  <div class="head"><div class="kicker">What makes Keel different</div><h2>Proof first, then a plan</h2></div>
+  <div class="rows">
+    <div class="row">
+      <div><h3>Safe to act, with evidence.</h3><p>Before Keel calls a custom field safe to remove, it checks the saved filters that mention it, the boards built on those filters, workflow validators, conditions and post functions, screens, and which projects use each scheme. Each finding lists what was checked and what was found, with links to everything that still uses it.</p></div>
+      <figure class="visual">
+        <svg viewBox="0 0 460 280" role="img" aria-labelledby="d-t">
+          <title id="d-t">A Keel finding for two duplicate custom fields, showing what Keel checked and what still depends on them</title>
+          <g font-family="Inter,system-ui,sans-serif" font-size="12">
+            <text x="20" y="30" fill="#E2E8F0" font-weight="700" font-size="14">Duplicate fields: "Story points" and "Story Points"</text>
+            <rect x="20" y="42" width="92" height="22" rx="11" fill="rgba(251,191,36,.15)"/><text x="32" y="57" fill="#FDE68A" font-weight="700" font-size="11">Needs review</text>
+            <text x="20" y="92" fill="#94A3B8" font-size="10" font-weight="700" letter-spacing="1">WHAT KEEL CHECKED</text>
+            <g>
+              <circle cx="30" cy="114" r="8" fill="rgba(167,139,250,.2)"/><path d="M26 114l3 3 5-6" stroke="#C4B5FD" stroke-width="1.8" fill="none"/><text x="46" y="118" fill="#E2E8F0">Saved filters that mention the field</text><text x="440" y="118" fill="#FDE68A" text-anchor="end">2 found</text>
+              <circle cx="30" cy="144" r="8" fill="rgba(167,139,250,.2)"/><path d="M26 144l3 3 5-6" stroke="#C4B5FD" stroke-width="1.8" fill="none"/><text x="46" y="148" fill="#E2E8F0">Boards built on those filters</text><text x="440" y="148" fill="#FDE68A" text-anchor="end">1 found</text>
+              <circle cx="30" cy="174" r="8" fill="rgba(167,139,250,.2)"/><path d="M26 174l3 3 5-6" stroke="#C4B5FD" stroke-width="1.8" fill="none"/><text x="46" y="178" fill="#E2E8F0">Workflow validators, conditions, post functions</text><text x="440" y="178" fill="#94A3B8" text-anchor="end">none</text>
+              <circle cx="30" cy="204" r="8" fill="rgba(167,139,250,.2)"/><path d="M26 204l3 3 5-6" stroke="#C4B5FD" stroke-width="1.8" fill="none"/><text x="46" y="208" fill="#E2E8F0">Screens and schemes</text><text x="440" y="208" fill="#94A3B8" text-anchor="end">none</text>
+            </g>
+            <rect x="20" y="230" width="420" height="36" rx="10" fill="#0E1A30" stroke="#22D3EE" stroke-opacity=".4"/><text x="34" y="253" fill="#A5F3FC">Next: update 2 filters, then delete in Jira › Custom fields ↗</text>
+          </g>
+        </svg>
+        <figcaption>Every finding shows what Keel checked and what still depends on it.</figcaption>
+      </figure>
+    </div>
+    <div class="row flip">
+      <div><h3>A plan, not a pile.</h3><p>Keel groups findings into a short list of steps, such as "Delete 67 unused custom fields", and puts security and broken items first. Each step shows how many points it adds to your health score, so you can start with the work that matters most.</p></div>
+      <figure class="visual">
+        <svg viewBox="0 0 460 260" role="img" aria-labelledby="p-t">
+          <title id="p-t">The Keel cleanup plan with steps ranked by priority, each showing safe and review counts and the score gain</title>
+          <g font-family="Inter,system-ui,sans-serif" font-size="12">
+            <g fill="#94A3B8" font-size="10" font-weight="700" letter-spacing="1"><text x="20" y="28">STEP</text><text x="290" y="28">SAFE</text><text x="340" y="28">REVIEW</text><text x="440" y="28" text-anchor="end">GAIN</text></g>
+            <g>
+              <rect x="20" y="40" width="420" height="40" rx="8" fill="#1F1216"/><text x="32" y="65" fill="#FECACA">Unshare 2 public dashboards</text><text x="298" y="65" fill="#E2E8F0">2</text><text x="352" y="65" fill="#E2E8F0">0</text><text x="440" y="65" fill="#A78BFA" text-anchor="end" font-weight="700">+3</text>
+              <rect x="20" y="86" width="420" height="40" rx="8" fill="#1F1A10"/><text x="32" y="111" fill="#FDE68A">Fix 4 filters with invalid JQL</text><text x="298" y="111" fill="#E2E8F0">4</text><text x="352" y="111" fill="#E2E8F0">0</text><text x="440" y="111" fill="#A78BFA" text-anchor="end" font-weight="700">+4</text>
+              <rect x="20" y="132" width="420" height="40" rx="8" fill="#111B30"/><text x="32" y="157" fill="#E2E8F0">Delete 67 unused custom fields</text><text x="298" y="157" fill="#E2E8F0">58</text><text x="352" y="157" fill="#E2E8F0">9</text><text x="440" y="157" fill="#A78BFA" text-anchor="end" font-weight="700">+6</text>
+              <rect x="20" y="178" width="420" height="40" rx="8" fill="#111B30"/><text x="32" y="203" fill="#E2E8F0">Remove 9 inactive workflows</text><text x="298" y="203" fill="#E2E8F0">7</text><text x="352" y="203" fill="#E2E8F0">2</text><text x="440" y="203" fill="#A78BFA" text-anchor="end" font-weight="700">+2</text>
+            </g>
+            <text x="20" y="246" fill="#94A3B8" font-size="11">Security and broken items first. Export any step as CSV.</text>
+          </g>
+        </svg>
+        <figcaption>The cleanup plan, with quick wins and score gains.</figcaption>
+      </figure>
+    </div>
+    <div class="row">
+      <div><h3>It tells you what it could not check.</h3><p>If Keel can't read part of your site (a missing permission, private filters, or a very large site running out of scan time), the Coverage tab says so. Nothing that depends on that area is ever marked safe.</p></div>
+      <figure class="visual">
+        <svg viewBox="0 0 460 240" role="img" aria-labelledby="cv-t">
+          <title id="cv-t">The Keel Coverage tab listing each area of Jira that was scanned and whether it was read completely</title>
+          <g font-family="Inter,system-ui,sans-serif" font-size="12">
+            <text x="20" y="28" fill="#E2E8F0" font-weight="700" font-size="14">Coverage</text>
+            <g>
+              <text x="20" y="64" fill="#E2E8F0">Custom fields</text><rect x="320" y="50" width="120" height="22" rx="11" fill="rgba(74,222,128,.15)"/><text x="336" y="65" fill="#86EFAC" font-weight="600" font-size="11">Read completely</text>
+              <text x="20" y="100" fill="#E2E8F0">Workflows and statuses</text><rect x="320" y="86" width="120" height="22" rx="11" fill="rgba(74,222,128,.15)"/><text x="336" y="101" fill="#86EFAC" font-weight="600" font-size="11">Read completely</text>
+              <text x="20" y="136" fill="#E2E8F0">Screens and schemes</text><rect x="320" y="122" width="120" height="22" rx="11" fill="rgba(74,222,128,.15)"/><text x="336" y="137" fill="#86EFAC" font-weight="600" font-size="11">Read completely</text>
+              <text x="20" y="172" fill="#E2E8F0">Filters and dashboards</text><rect x="320" y="158" width="120" height="22" rx="11" fill="rgba(251,191,36,.15)"/><text x="333" y="173" fill="#FDE68A" font-weight="600" font-size="11">Partly: 3 private</text>
+              <text x="20" y="208" fill="#E2E8F0">Projects</text><rect x="320" y="194" width="120" height="22" rx="11" fill="rgba(74,222,128,.15)"/><text x="336" y="209" fill="#86EFAC" font-weight="600" font-size="11">Read completely</text>
+            </g>
+            <g stroke="#1C2740"><path d="M20 80h420M20 116h420M20 152h420M20 188h420"/></g>
+          </g>
+        </svg>
+        <figcaption>The Coverage tab lists every area Keel read and whether it read it completely.</figcaption>
+      </figure>
+    </div>
+    <div class="row flip">
+      <div><h3>It keeps your site clean.</h3><p>Keel scans every week, plots your health score over time, and warns you when a project gets close to the 700-field limit or a workflow nears the status limit. Mark anything you keep on purpose as "This is intentional" and it stops counting against you.</p></div>
+      <figure class="visual">
+        <svg viewBox="0 0 460 250" role="img" aria-labelledby="tr-t">
+          <title id="tr-t">Illustrative weekly health score trend rising over ten weeks as cleanup steps are completed</title>
+          <defs><linearGradient id="ta" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#A78BFA" stop-opacity=".35"/><stop offset="1" stop-color="#A78BFA" stop-opacity="0"/></linearGradient></defs>
+          <g font-family="Inter,system-ui,sans-serif" font-size="11">
+            <text x="20" y="26" fill="#E2E8F0" font-weight="700" font-size="13">Health score, weekly scans</text>
+            <g stroke="#1C2740"><path d="M50 50h390M50 100h390M50 150h390M50 200h390"/></g>
+            <g fill="#64748B" text-anchor="end"><text x="42" y="54">100</text><text x="42" y="104">80</text><text x="42" y="154">60</text><text x="42" y="204">40</text></g>
+            <path d="M50 182 L93 180 L137 170 L180 168 L223 150 L267 140 L310 126 L353 118 L397 108 L440 98 L440 200 L50 200Z" fill="url(#ta)"/>
+            <path d="M50 182 L93 180 L137 170 L180 168 L223 150 L267 140 L310 126 L353 118 L397 108 L440 98" fill="none" stroke="#A78BFA" stroke-width="3" stroke-linejoin="round"/>
+            <g fill="#0B1222" stroke="#A78BFA" stroke-width="2"><circle cx="50" cy="182" r="3.5"/><circle cx="137" cy="170" r="3.5"/><circle cx="223" cy="150" r="3.5"/><circle cx="310" cy="126" r="3.5"/><circle cx="440" cy="98" r="5"/></g>
+            <g fill="#64748B" text-anchor="middle"><text x="50" y="222">Wk 1</text><text x="245" y="222">Wk 5</text><text x="440" y="222">Wk 10</text></g>
+            <text x="440" y="86" fill="#C4B5FD" text-anchor="end" font-weight="700">81</text>
+          </g>
+        </svg>
+        <figcaption>Illustration. Weekly scans, a score trend and the limits radar.</figcaption>
+      </figure>
+    </div>
+  </div>
+  <p class="note">Screenshots and illustrations show sample data.</p>
+</div></section>
+
+<section class="sec-alt" id="how-it-works"><div class="wrap">
+  <div class="head"><div class="kicker">How it works</div><h2>From install to a cleanup plan in one scan</h2></div>
+  <ol class="steps">
+    <li><h3>Install and scan.</h3><p>Open Keel from Jira Settings › Apps and select "Run my first health scan". The scan runs in the background, so you can leave the page.</p></li>
+    <li><h3>Read your plan.</h3><p>See your health score, a grade for each area, and the five steps that matter most.</p></li>
+    <li><h3>Fix it in Jira.</h3><p>Open any finding, check the evidence, and go straight to the right Jira admin page to fix it. Then scan again to see your score go up.</p></li>
+  </ol>
+  <div class="callout">Keel never changes your site. You make every change yourself, in Jira, with Jira's own safeguards such as the custom field trash.</div>
+</div></section>
+
+<section id="checks"><div class="wrap">
+  <div class="head"><div class="kicker">What Keel checks</div><h2>23 checks across six areas</h2></div>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Area</th><th>What Keel looks for</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Custom fields</strong></td><td>Fields not used for a year (you choose the period) or never used, duplicate fields such as "Story points" and "Story Points", fields that hold data but are on no screen, fields with no description</td></tr>
+      <tr><td><strong>Workflows and statuses</strong></td><td>Inactive workflows, workflows that are exact copies of each other, workflow schemes with no projects, unused statuses, duplicate statuses such as "In progress" and "In Progress"</td></tr>
+      <tr><td><strong>Screens and schemes</strong></td><td>Screens, screen schemes and issue type screen schemes that nothing uses</td></tr>
+      <tr><td><strong>Filters and dashboards</strong></td><td>Filters with invalid JQL (checked by Jira itself), filters and dashboards shared with the public, filters and dashboards owned by deactivated users</td></tr>
+      <tr><td><strong>Projects</strong></td><td>Projects with no activity for six months (you choose the period), empty projects, projects led by deactivated users</td></tr>
+      <tr><td><strong>Jira Cloud limits</strong></td><td>How close each project is to the 700-field and workflow limits, and each workflow to the status limit</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section class="sec-alt" id="score"><div class="wrap row">
+  <div>
+    <div class="kicker">The health score</div>
+    <h2>One number you can explain</h2>
+    <p class="sub">Your health score runs from 0 to 100, with a grade from A to F for each area: custom fields, workflows, screens, filters and dashboards, projects, and limits. The formula is published, so you can explain any change to your manager. Track the score week by week to show cleanup is working, and items you mark as intentional don't count against it.</p>
+  </div>
+  <figure>
+    <div class="grades" aria-label="Example grades for each area">
+      <div class="grade"><b style="background:#FBBF24">C</b>Custom fields</div>
+      <div class="grade"><b style="background:#86EFAC">B</b>Workflows</div>
+      <div class="grade"><b style="background:#4ADE80">A</b>Screens</div>
+      <div class="grade"><b style="background:#FB923C">D</b>Filters and dashboards</div>
+      <div class="grade"><b style="background:#86EFAC">B</b>Projects</div>
+      <div class="grade"><b style="background:#4ADE80">A</b>Limits</div>
+    </div>
+    <figcaption>Example grades from sample data</figcaption>
+  </figure>
+</div></section>
+
+<section id="security"><div class="wrap">
+  <div class="head"><div class="kicker">Security and privacy</div><h2>Built for security reviews</h2></div>
+  <div class="g4">
+    <div class="card"><h3>Read-only</h3><p>Keel v1 never creates, changes or deletes anything in your Jira site. An automated test checks this on every build.</p></div>
+    <div class="card"><h3>Your data stays in Atlassian</h3><p>Keel is built on Atlassian Forge. Its code runs on Atlassian's servers and its data is kept in Forge storage. It does not send data to any outside server, analytics or logging service.</p></div>
+    <div class="card"><h3>Admins only</h3><p>Only people with the Jira "Administer Jira" permission can open Keel. The app checks this on the server for every request.</p></div>
+    <div class="card"><h3>No issue content</h3><p>Keel reads configuration and metadata, such as field names, workflow rules, filter JQL and owners. It does not read issue summaries, descriptions, comments or attachments, and it does not store email addresses.</p></div>
+  </div>
+</div></section>
+
+<section class="sec-alt" id="comparison"><div class="wrap">
+  <div class="head"><div class="kicker">Compared</div><h2>Why admins choose Keel over a spreadsheet and a checklist</h2></div>
+  <div class="tbl-wrap"><table style="min-width:720px">
+    <thead><tr><th></th><th>Manual cleanup checklist</th><th>Tools that only clean custom fields</th><th class="hl">Keel</th></tr></thead>
+    <tbody>
+      <tr><td>Works on Jira Cloud</td><td>Partly. Some advanced steps need database access that Jira Cloud doesn't give you.</td><td>Yes</td><td class="hl yes">Yes</td></tr>
+      <tr><td>Covers fields, workflows, schemes, screens, filters, boards and projects</td><td>Yes, by hand</td><td>Fields only</td><td class="hl yes">Yes</td></tr>
+      <tr><td>Checks what depends on an item before calling it safe</td><td>By hand</td><td>Some, for fields</td><td class="hl yes">Yes, across all areas, with evidence</td></tr>
+      <tr><td>Tells you what it could not check</td><td>No</td><td>Rarely</td><td class="hl yes">Yes, on the Coverage tab</td></tr>
+      <tr><td>Ranked plan with score gains</td><td>No</td><td>No</td><td class="hl yes">Yes</td></tr>
+      <tr><td>Weekly scans, trend and limits warnings</td><td>No</td><td>Some</td><td class="hl yes">Yes</td></tr>
+      <tr><td>Changes your site</td><td>You make every change</td><td>Often can delete or trash items</td><td class="hl yes">Never (v1 is read-only)</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section id="personas"><div class="wrap">
+  <div class="head"><div class="kicker">Who it's for</div><h2>Built for the people who look after Jira</h2></div>
+  <div class="g3">
+    <div class="card"><h3>Jira admins</h3><p>Clean up with confidence, know what to do first, and stop finding out about limits when Jira blocks you.</p></div>
+    <div class="card"><h3>Atlassian consultants</h3><p>Run a health check on a client's site in one scan and hand over a scored, exportable plan.</p></div>
+    <div class="card"><h3>Security and IT teams</h3><p>Find filters and dashboards shared with the public, and content owned by people who have left.</p></div>
+  </div>
+</div></section>
+
+<section class="sec-alt" id="faq"><div class="wrap">
+  <div class="head"><div class="kicker">FAQ</div><h2>Frequently asked questions</h2></div>
+  <div class="faq">
+    <details><summary>Does Keel delete or change anything in Jira?</summary><p>No. Keel version 1 only reads your configuration. You make every change yourself in Jira, using the links Keel gives you.</p></details>
+    <details><summary>What does "Safe to act" mean?</summary><p>Keel checked every place it can see that could depend on the item (saved filters, the boards built on them, workflow rules, screens and schemes) and found nothing. If anything uses the item, or Keel could not fully read one of those places, the item is marked "Needs review" instead.</p></details>
+    <details><summary>Is there anything Keel can't see?</summary><p>Yes. Keel can't read Jira Automation rules or settings inside other apps, such as ScriptRunner. If you use those heavily, check them before you delete a custom field. Deleted custom fields go to Jira's trash, where you can restore them for 60 days.</p></details>
+    <details><summary>Where is my data stored?</summary><p>In Atlassian's Forge storage for your site. Keel does not send data outside Atlassian.</p></details>
+    <details><summary>Who can use Keel?</summary><p>Only people with the "Administer Jira" global permission.</p></details>
+    <details><summary>How long does a scan take?</summary><p>Usually a few minutes. The scan runs in the background, so you can leave the page. On very large sites, a scan can stop at its 15-minute limit; Keel then shows what it read and marks nothing as safe that depends on the rest.</p></details>
+    <details><summary>How often does Keel scan?</summary><p>Every week, automatically. You can also scan at any time, for example after a cleanup session. You can turn the weekly scan off in Settings.</p></details>
+    <details><summary>Can I tell Keel to ignore something I keep on purpose?</summary><p>Yes. Open the item and select "This is intentional", with an optional note for other admins. It stops counting in your score and plan, and you can undo it at any time.</p></details>
+    <details><summary>Why does Keel's fields-per-project count differ from Jira's?</summary><p>Keel estimates it from field contexts, while Jira counts fields in field configuration schemes. Use Keel's number as an early warning.</p></details>
+    <details><summary>Does Keel work with Jira Data Center or Server?</summary><p>No. Keel is for Jira Cloud only.</p></details>
+    <details><summary>Can I export the results?</summary><p>Yes. You can export any cleanup step, or any filtered list of findings, as a CSV file.</p></details>
+  </div>
+</div></section>
+
+<section id="cta"><div class="wrap"><div class="band">
+  <h2>See what's safe to clean up in your Jira</h2>
+  <p class="sub">Install Keel, run one scan, and get your health score and cleanup plan. It only reads, so you can try it without risk.</p>
+  <div class="cta" style="justify-content:center"><a class="btn btn-primary" href="mailto:info@deepschemalabs.com?subject=Keel%20for%20Jira%20early%20access">Get early access</a><a class="btn btn-ghost" href="mailto:info@deepschemalabs.com?subject=Keel%20for%20Jira%20pricing">Request pricing</a></div>
+</div>
+<p class="legal">Keel for Jira is an independent product of Deep Schema Labs. Atlassian, Jira and Forge are trademarks of Atlassian. Keel is not endorsed by Atlassian.</p>
+</div></section>
+</main>
+<footer>
+  <div class="wrap foot">
+    <a class="brand" href="/"><img src="/assets/logo.svg" alt="" width="30" height="30">Deep Schema Labs</a>
+    <nav aria-label="Footer"><a href="/products.html">Products</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="mailto:info@deepschemalabs.com">info@deepschemalabs.com</a></nav>
+    <span>&copy; <span id="y">2026</span> Deep Schema Labs</span>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

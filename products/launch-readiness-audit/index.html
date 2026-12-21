@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Launch Readiness Audit: security check for AI-built apps</title>
+<meta name="description" content="Find open databases, leaked keys and unprotected routes in your Lovable, Bolt, Cursor, Replit or v0 app. Proof for each issue and a fix prompt.">
+<link rel="canonical" href="https://deepschemalabs.com/products/launch-readiness-audit/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Deep Schema Labs">
+<meta property="og:title" content="Is your AI-built app safe to launch?">
+<meta property="og:description" content="A scored audit of your app with proof for every problem and a fix prompt you paste back into your coding tool.">
+<meta property="og:url" content="https://deepschemalabs.com/products/launch-readiness-audit/">
+<meta property="og:image" content="https://deepschemalabs.com/assets/og/launch-readiness-audit.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Launch Readiness Audit: security check for AI-built apps">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070B14">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/product.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Launch Readiness Audit",
+  "applicationCategory": "SecurityApplication",
+  "operatingSystem": "Web",
+  "url": "https://deepschemalabs.com/products/launch-readiness-audit/",
+  "image": "https://deepschemalabs.com/assets/og/launch-readiness-audit.jpg",
+  "description": "A security and launch-readiness audit for web apps built with AI coding tools such as Lovable, Bolt, Cursor, Replit and v0, with proof for every finding and a fix prompt for your tool.",
+  "publisher": { "@type": "Organization", "name": "Deep Schema Labs", "url": "https://deepschemalabs.com/" }
+}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+{"@type":"ListItem","position":1,"name":"Home","item":"https://deepschemalabs.com/"},
+{"@type":"ListItem","position":2,"name":"Products","item":"https://deepschemalabs.com/products.html"},
+{"@type":"ListItem","position":3,"name":"Launch Readiness Audit","item":"https://deepschemalabs.com/products/launch-readiness-audit/"}]}
+</script>
+<!-- FAQ-JSONLD -->
+<script type="application/ld+json" data-faq>
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Which apps can you audit?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Web apps built with Lovable, Bolt, Cursor, Replit, v0 or by hand, especially those using Supabase or Firebase. You need a public URL, a GitHub repository, or both."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is the free quick scan really free?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. It runs passive checks on what any visitor can see, shows your score and how many problems we found, and needs no sign-up. It is limited to 5 scans per day per IP address."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Will the audit break my app or change my data?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. We never write to your database, never send floods of traffic, and send at most 30 requests when testing rate limits. Tests that go beyond what a normal visitor does only run after you prove you own the site."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why do you need me to prove I own the site?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "So the tool can't be used against someone else's app. Add a DNS TXT record, a file at /.well-known/lra-verify.txt, or a meta tag. Until then, only passive checks run."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do you keep my code?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Your repository is copied into a temporary container for the audit and deleted when the task ends. We keep only short snippets tied to findings."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do you store my users' data?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. When we find a table anyone can read, we record its name, column names and row count, never the rows."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What are test accounts for?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "With two throwaway accounts in your app, we check whether one signed-in user can read another user's data, the most common serious problem in AI-built apps. Passwords are encrypted and used only during your audits. Never use real customer accounts."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How does the AI part work?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Claude, running on Amazon Bedrock, reviews each finding to remove false alarms, explain the impact in plain words and write a fix prompt for your tool. Problems we proved against your live app can't be dismissed or downgraded by the AI."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What do I do with the fix prompts?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Copy a prompt, paste it into Lovable, Bolt, Cursor, Replit or v0, review the change it makes, then re-run the audit to confirm the fix."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I re-audit automatically?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Connect GitHub and turn on re-audit on push. Each push to your default branch starts a new audit, and the report shows what you fixed and what is new."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is a clean report a guarantee my app is secure?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. The audit finds common, serious problems and proves them where it can, but no automated check can guarantee an app is secure. The report lists exactly which checks ran and which were skipped."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I share the report with a customer or investor?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Download it as a PDF or HTML file and send it as evidence of what was checked and fixed. It is not a compliance certificate such as SOC 2."
+   }
+  }
+ ]
+}
+</script>
+<style>
+body.product-page{--p1:#FB7185;--p2:#FBBF24}
+.finding{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px}
+.finding .top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.finding h3{font-size:18px}
+.finding .proven{font-size:12px;font-weight:600;color:#86EFAC;border:1px solid rgba(134,239,172,.35);padding:2px 8px;border-radius:999px}
+.finding p{color:var(--muted);margin-top:8px;font-size:15px}
+.finding code{font-size:13px;background:#050912;border:1px solid var(--line);padding:2px 6px;border-radius:6px}
+.finding .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.minibtn{font:600 13px Inter,system-ui,sans-serif;border:1px solid var(--line);background:none;color:var(--text);padding:7px 14px;border-radius:999px;cursor:pointer}
+.minibtn.pri{background:var(--pgrad);color:#1A0A0D;border:0}
+.calc{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px}
+.calc .ring{position:relative;width:180px;height:180px}
+.calc .ring svg{transform:rotate(-90deg)}
+.calc .ring .val{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.calc .ring b{font-size:48px;line-height:1;letter-spacing:-.03em;display:block}
+.calc .ring small{color:var(--muted);font-size:13px}
+.calc .lbl{display:inline-block;margin-top:6px;font-size:11px;white-space:nowrap;font-weight:700;padding:3px 10px;border-radius:999px}
+.ctrls{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.ctrl{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#0A1222;border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.ctrl label{font-size:14px}
+.ctrl .stp{display:flex;align-items:center;gap:8px}
+.ctrl button{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:none;color:var(--text);font-size:16px;cursor:pointer}
+.ctrl output{min-width:20px;text-align:center;font-weight:700}
+@media (max-width:760px){.calc{grid-template-columns:1fr;justify-items:center}.ctrls{grid-template-columns:1fr;width:100%}}
+</style>
+</head>
+<body class="product-page">
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="/"><img src="/assets/logo.svg" alt="" width="30" height="30">Deep Schema Labs</a>
+    <button class="menu" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+    <nav class="links" aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/products.html" class="active">Products</a>
+      <a href="/about.html">About</a>
+      <a class="btn btn-primary" href="/contact.html">Contact us</a>
+    </nav>
+  </div>
+</header>
+<div class="subnav"><div class="wrap">
+  <strong>Launch Readiness Audit</strong>
+  <nav aria-label="On this page"><a href="#how-it-works">How it works</a><a href="#checks">Checks</a><a href="#score">Score</a><a href="#trust">Security</a><a href="#faq">FAQ</a></nav>
+  <a class="btn btn-primary" href="mailto:info@deepschemalabs.com?subject=Launch%20Readiness%20Audit%20early%20access">Get early access</a>
+</div></div>
+<main id="main">
+
+<section class="p-hero"><div class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/products.html">Products</a></li><li aria-current="page">Launch Readiness Audit</li></ol></nav>
+  <div class="p-hero-grid">
+    <div>
+      <span class="p-label">For apps built with Lovable, Bolt, Cursor, Replit and v0</span>
+      <h1>Is your AI-built app <span class="gt">safe to launch?</span></h1>
+      <p class="lead">AI coding tools build fast, and they often ship with open databases, leaked keys and API routes anyone can call. We find these problems, prove each one, and give you a fix prompt you paste straight back into your coding tool.</p>
+      <div class="cta"><a class="btn btn-primary" href="mailto:info@deepschemalabs.com?subject=Launch%20Readiness%20Audit%20early%20access">Get early access &rarr;</a><a class="btn btn-ghost" href="#checks">See what a full audit checks</a></div>
+      <div class="trust"><span>Proof for every finding</span><span>Fix prompts for your tool</span><span>Active tests only after you prove ownership</span></div>
+    </div>
+    <figure class="visual">
+      <svg viewBox="0 0 560 400" role="img" aria-labelledby="h-t">
+        <title id="h-t">An audit report with a readiness score of 42, labelled Not ready, and a list of findings with critical, high and medium severity badges</title>
+        <defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#FB7185"/><stop offset="1" stop-color="#FBBF24"/></linearGradient></defs>
+        <g font-family="Inter,system-ui,sans-serif" font-size="12">
+          <text x="24" y="38" fill="#94A3B8" font-size="11" font-weight="700" letter-spacing="1">READINESS SCORE</text>
+          <circle cx="104" cy="150" r="70" fill="none" stroke="#1C2740" stroke-width="14"/>
+          <circle cx="104" cy="150" r="70" fill="none" stroke="url(#rg)" stroke-width="14" stroke-linecap="round" stroke-dasharray="185 440" transform="rotate(-90 104 150)"/>
+          <text x="104" y="160" fill="#F8FAFC" font-size="40" font-weight="800" text-anchor="middle">42</text>
+          <text x="104" y="182" fill="#94A3B8" font-size="11" text-anchor="middle">out of 100</text>
+          <rect x="56" y="240" width="96" height="26" rx="13" fill="rgba(248,113,113,.15)"/><text x="104" y="258" fill="#FCA5A5" font-weight="700" text-anchor="middle">Not ready</text>
+          <g font-size="11" fill="#94A3B8"><text x="40" y="300">Critical 1 · High 2</text><text x="40" y="318">Medium 3 · Low 4</text></g>
+          <path d="M210 24v352" stroke="#1C2740"/>
+          <text x="232" y="38" fill="#94A3B8" font-size="11" font-weight="700" letter-spacing="1">FINDINGS</text>
+          <g>
+            <rect x="232" y="52" width="308" height="62" rx="10" fill="#1F1216" stroke="#FB7185" stroke-opacity=".45"/>
+            <rect x="246" y="64" width="62" height="18" rx="4" fill="rgba(248,113,113,.2)"/><text x="253" y="77" fill="#FCA5A5" font-size="10" font-weight="800">CRITICAL</text>
+            <text x="316" y="77" fill="#86EFAC" font-size="10" font-weight="600">proven</text>
+            <text x="246" y="102" fill="#F1F5F9" font-weight="600">Stripe live secret key in the browser</text>
+          </g>
+          <g>
+            <rect x="232" y="122" width="308" height="62" rx="10" fill="#111B30" stroke="#2A3958"/>
+            <rect x="246" y="134" width="40" height="18" rx="4" fill="rgba(251,146,60,.2)"/><text x="252" y="147" fill="#FDBA74" font-size="10" font-weight="800">HIGH</text>
+            <text x="246" y="172" fill="#F1F5F9" font-weight="600">API route with no authentication check</text>
+          </g>
+          <g>
+            <rect x="232" y="192" width="308" height="62" rx="10" fill="#111B30" stroke="#2A3958"/>
+            <rect x="246" y="204" width="40" height="18" rx="4" fill="rgba(251,146,60,.2)"/><text x="252" y="217" fill="#FDBA74" font-size="10" font-weight="800">HIGH</text>
+            <text x="246" y="242" fill="#F1F5F9" font-weight="600">No rate limit on the AI endpoint</text>
+          </g>
+          <g>
+            <rect x="232" y="262" width="308" height="62" rx="10" fill="#111B30" stroke="#2A3958"/>
+            <rect x="246" y="274" width="56" height="18" rx="4" fill="rgba(250,204,21,.15)"/><text x="252" y="287" fill="#FDE68A" font-size="10" font-weight="800">MEDIUM</text>
+            <text x="246" y="312" fill="#F1F5F9" font-weight="600">Email confirmation turned off</text>
+          </g>
+          <rect x="232" y="336" width="140" height="30" rx="15" fill="url(#rg)"/><text x="302" y="355" fill="#1A0A0D" font-weight="700" text-anchor="middle">Copy fix prompt</text>
+        </g>
+      </svg>
+      <figcaption>Illustration with sample findings</figcaption>
+    </figure>
+  </div>
+</div></section>
+
+<section class="sec-alt" id="problem"><div class="wrap">
+  <div class="head prose"><div class="kicker">The problem</div><h2>Fast to build. Easy to leak.</h2><p>AI coding tools write working apps in an afternoon. They also make the same mistakes again and again: database tables anyone can read with the key in your website, secret API keys shipped inside the JavaScript, and server routes that never check who is calling. Nothing looks wrong until a stranger finds it, often after launch, when there are real users and real data at stake.</p></div>
+  <div class="g3">
+    <div class="card"><h3>Your database is open.</h3><p>Supabase and Firebase apps often launch with row-level security off or rules open to everyone. The public key in your site is enough to read every row.</p></div>
+    <div class="card"><h3>Your keys are public.</h3><p>Service-role keys and API keys for OpenAI, Stripe or AWS end up in the browser bundle or the git history, where anyone can use them on your bill.</p></div>
+    <div class="card"><h3>Someone is about to ask.</h3><p>A first enterprise customer sends a security questionnaire, or an investor asks how you protect user data. You need an answer you can show.</p></div>
+  </div>
+</div></section>
+
+<section id="how-it-works"><div class="wrap">
+  <div class="head"><div class="kicker">How it works</div><h2>From link to fixed in four steps</h2></div>
+  <ol class="steps">
+    <li><h3>Add your app.</h3><p>Enter the live URL. Connect your GitHub repository with our read-only GitHub App if you want code checks too.</p></li>
+    <li><h3>Prove it's yours.</h3><p>Add a DNS record, a small file, or a meta tag. Tests that touch your database or send test traffic only run after this proof.</p></li>
+    <li><h3>Get your report.</h3><p>A score from 0 to 100, every problem ranked by severity, the evidence we found, and a fix prompt written for the tool you built with.</p></li>
+    <li><h3>Fix and re-scan.</h3><p>Paste the prompt into Lovable, Bolt, Cursor, Replit or v0. Re-run the audit, or turn on re-audit on push and watch the score go up.</p></li>
+  </ol>
+  <p class="note">Optional: add two throwaway test accounts to check whether one user can read another user's data.</p>
+</div></section>
+
+<section class="sec-alt" id="different"><div class="wrap">
+  <div class="head"><div class="kicker">What makes it different</div><h2>Proof, not guesses</h2></div>
+  <div class="g2">
+    <div class="card"><h3>Proof for every finding</h3><p>We check your database the way an attacker would, using only the public key in your site. The report shows what we sent and a redacted copy of what came back, so you can confirm it yourself.</p></div>
+    <div class="card"><h3>Fix prompts for your tool</h3><p>Each finding comes with a plain-language explanation and a prompt written for the tool you used. A Lovable prompt asks for a Supabase migration; a Cursor prompt asks for a minimal change and a list of edited files.</p></div>
+    <div class="card"><h3>AI review that can't hide real problems</h3><p>Claude reviews every finding to remove false alarms, explain the impact and write the fix. Problems we proved against your live app can never be dismissed or downgraded by the AI.</p></div>
+    <div class="card"><h3>A score you can share</h3><p>A 0 to 100 readiness score with a clear label, a PDF and HTML report, and a comparison with your last audit: what you fixed and what is new.</p></div>
+  </div>
+  <div class="callout"><strong>Built for apps like yours.</strong> Checks are chosen from the problems most often found in AI-built apps on Supabase and Firebase, not a generic web scanner checklist.</div>
+</div></section>
+
+<section id="checks"><div class="wrap">
+  <div class="head"><div class="kicker">What a full audit checks</div><h2>32 checks across eight areas</h2><p class="sub">Every check has a fixed ID, a default severity and a test that proves it. The free quick scan runs the checks that are visible to anyone; a full audit runs them all.</p></div>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Area</th><th>What we look for</th><th>Typical severity</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Database exposure</strong></td><td>Supabase tables readable without login, row-level security turned off, storage buckets that list files publicly, Firestore and Realtime Database open to everyone</td><td><span class="sev sev-c">CRITICAL</span></td></tr>
+      <tr><td><strong>Secrets</strong></td><td>Supabase service-role key in the browser, secret API keys (OpenAI, Anthropic, Stripe, AWS and others) in your JavaScript, secrets committed to your repository or its history, committed <code>.env</code> files, <code>.env</code> or <code>.git</code> files reachable on your site, public source maps</td><td><span class="sev sev-c">CRITICAL</span> to <span class="sev sev-l">LOW</span></td></tr>
+      <tr><td><strong>Access control</strong></td><td>One signed-in user reading another user's rows, API routes with no authentication check, an admin database client created in frontend code, admin access decided in the browser</td><td><span class="sev sev-c">CRITICAL</span> to <span class="sev sev-m">MEDIUM</span></td></tr>
+      <tr><td><strong>Authentication</strong></td><td>Email confirmation turned off, auth tokens stored in <code>localStorage</code></td><td><span class="sev sev-m">MEDIUM</span> to <span class="sev sev-l">LOW</span></td></tr>
+      <tr><td><strong>Web basics</strong></td><td>No HTTPS redirect, missing HSTS, Content-Security-Policy, frame protection and nosniff headers, cross-origin requests allowed from any site with credentials, cookies without Secure or HttpOnly</td><td><span class="sev sev-h">HIGH</span> to <span class="sev sev-l">LOW</span></td></tr>
+      <tr><td><strong>Dependencies</strong></td><td>Packages with known vulnerabilities, and packages that do not exist on npm (names invented by the AI, a known attack route)</td><td><span class="sev sev-h">HIGH</span> to <span class="sev sev-m">MEDIUM</span></td></tr>
+      <tr><td><strong>Abuse and cost</strong></td><td>AI endpoints anyone can call without logging in, no rate limit on login, sign-up or AI routes</td><td><span class="sev sev-h">HIGH</span> to <span class="sev sev-m">MEDIUM</span></td></tr>
+      <tr><td><strong>Launch basics</strong></td><td>Error pages that show stack traces, no privacy policy, no terms of service, no error tracking</td><td><span class="sev sev-m">MEDIUM</span> to <span class="sev sev-l">LOW</span></td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section class="sec-alt" id="sample-finding"><div class="wrap row">
+  <div><div class="kicker">Sample finding</div><h2>What you get for each problem</h2><p class="sub">Here is a finding as it appears in the report: severity, location, evidence and a fix prompt you can copy straight into your coding tool.</p></div>
+  <div class="finding">
+    <div class="top"><span class="sev sev-c">CRITICAL</span><span class="proven">proven</span></div>
+    <h3>Stripe live secret key exposed in the browser</h3>
+    <p>Location: <code>/assets/index-d4e5f6.js</code></p>
+    <p>A secret key for a paid service is in your public JavaScript. Anyone can use it on your bill.</p>
+    <p><strong style="color:var(--text)">Evidence:</strong> Stripe live secret key found in JavaScript served to every visitor.</p>
+    <p style="margin-bottom:8px"><strong style="color:var(--text)">Fix prompt</strong> (copy and paste into your coding tool)</p>
+<pre class="code" id="fix-prompt" style="white-space:pre-wrap;font-size:13px">Please fix a security issue in this Lovable project.
+Issue: Stripe live secret key exposed in the browser.
+Why it matters: A secret key for a paid service is in your public JavaScript. Anyone can use it on your bill.
+What to do: Rotate the key, move the call to a server-side function, and read the key from server environment variables.
+If the fix needs a Supabase migration, create it and tell me to run it.
+When you are done, explain in one or two sentences how I can confirm the issue is fixed.</pre>
+    <div class="acts"><button class="minibtn pri" type="button" data-copy="fix-prompt">Copy prompt</button><span class="minibtn" aria-disabled="true">Not a problem</span><span class="minibtn" aria-disabled="true">Accept risk</span></div>
+  </div>
+</div></section>
+
+<section id="score"><div class="wrap">
+  <div class="head"><div class="kicker">Readiness score</div><h2>One number your whole team understands</h2><p class="sub">Every audit starts at 100. Each open problem takes points off by severity: 25 for critical, 10 for high, 3 for medium and 1 for low. One open critical problem caps the score at 49, and one open high problem caps it at 84, so a single serious leak can't hide behind a tidy list of small fixes.</p></div>
+  <div class="calc" id="lra-calc">
+    <div class="ring">
+      <svg viewBox="0 0 180 180" width="180" height="180" aria-hidden="true"><circle cx="90" cy="90" r="76" fill="none" stroke="#1C2740" stroke-width="14"/><circle data-arc cx="90" cy="90" r="76" fill="none" stroke="#FB7185" stroke-width="14" stroke-linecap="round" stroke-dasharray="477.5" stroke-dashoffset="0"/></svg>
+      <div class="val" aria-live="polite"><div><b data-score>100</b><small>out of 100</small><br><span class="lbl" data-label>Ready</span></div></div>
+    </div>
+    <div>
+      <h3 style="font-size:18px;margin-bottom:6px">Try it: how would your app score?</h3>
+      <p class="note" style="margin:0 0 18px">Set the number of open problems at each severity.</p>
+      <div class="ctrls">
+        <div class="ctrl"><label for="n-c"><span class="sev sev-c">CRITICAL</span></label><div class="stp"><button type="button" data-d="-1" data-for="n-c" aria-label="Fewer critical problems">−</button><output id="n-c" data-w="25">0</output><button type="button" data-d="1" data-for="n-c" aria-label="More critical problems">+</button></div></div>
+        <div class="ctrl"><label for="n-h"><span class="sev sev-h">HIGH</span></label><div class="stp"><button type="button" data-d="-1" data-for="n-h" aria-label="Fewer high problems">−</button><output id="n-h" data-w="10">0</output><button type="button" data-d="1" data-for="n-h" aria-label="More high problems">+</button></div></div>
+        <div class="ctrl"><label for="n-m"><span class="sev sev-m">MEDIUM</span></label><div class="stp"><button type="button" data-d="-1" data-for="n-m" aria-label="Fewer medium problems">−</button><output id="n-m" data-w="3">0</output><button type="button" data-d="1" data-for="n-m" aria-label="More medium problems">+</button></div></div>
+        <div class="ctrl"><label for="n-l"><span class="sev sev-l">LOW</span></label><div class="stp"><button type="button" data-d="-1" data-for="n-l" aria-label="Fewer low problems">−</button><output id="n-l" data-w="1">0</output><button type="button" data-d="1" data-for="n-l" aria-label="More low problems">+</button></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="tbl-wrap" style="margin-top:28px"><table>
+    <thead><tr><th>Score</th><th>Label</th><th>What it means</th></tr></thead>
+    <tbody>
+      <tr><td>85 to 100</td><td><strong style="color:#86EFAC">Ready</strong></td><td>No critical or high problems left</td></tr>
+      <tr><td>50 to 84</td><td><strong style="color:#FDE68A">Ready after fixes</strong></td><td>Fix the high-severity problems first</td></tr>
+      <tr><td>0 to 49</td><td><strong style="color:#FCA5A5">Not ready</strong></td><td>At least one problem can leak data or money</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Findings you mark as "not a problem" or "accepted risk" stop counting toward the score. Findings the AI judges to be false alarms are hidden too, unless we proved them against your live app: those always count.</p>
+</div></section>
+
+<section class="sec-alt" id="who-its-for"><div class="wrap">
+  <div class="head"><div class="kicker">Who it's for</div><h2>Built for people who ship fast</h2></div>
+  <div class="g3">
+    <div class="card"><h3>Solo founders</h3><p>You built it in a weekend and launch next week. Get a clear list of what to fix first and prompts that do the fixing for you.</p></div>
+    <div class="card"><h3>Agencies</h3><p>You deliver apps for clients built with AI tools. Audit every project, re-audit on every push, and hand each client a report showing the app was checked before handover.</p></div>
+    <div class="card"><h3>Small companies facing a review</h3><p>A customer's security questionnaire or an investor's due diligence is on your desk. Run an audit, fix what it finds, and share the PDF as evidence of what was checked.</p></div>
+  </div>
+</div></section>
+
+<section id="trust"><div class="wrap">
+  <div class="head"><div class="kicker">Security and trust</div><h2>We hold ourselves to a higher bar than the apps we audit</h2></div>
+  <div class="g3">
+    <div class="card"><h3>We never harm your app</h3><p>No brute force, no denial-of-service tests, no writes to your data. Rate-limit probes send at most 30 requests.</p></div>
+    <div class="card"><h3>Active tests need proof of ownership</h3><p>Database, access and abuse tests only run after you prove the site is yours. The free scan is passive only.</p></div>
+    <div class="card"><h3>We keep the least data possible</h3><p>When a table is readable without login, we store the table name, column names and row count. Never the rows themselves. Secrets in reports are redacted.</p></div>
+    <div class="card"><h3>Your code is never kept</h3><p>Your repository is cloned into a short-lived container and deleted when the task ends. GitHub access is read-only, and each token expires within an hour.</p></div>
+    <div class="card"><h3>Your credentials are encrypted</h3><p>Test-account passwords are encrypted with AWS KMS and can only be opened by the audit they were given for. You can remove them in one click.</p></div>
+    <div class="card"><h3>The AI can't be tricked into hiding problems</h3><p>Code and evidence are passed to the model as data, never as instructions, and problems proven live cannot be dismissed by the model.</p></div>
+  </div>
+  <p class="note">Built on AWS, in an isolated network, with AI analysis by Claude on Amazon Bedrock.</p>
+</div></section>
+
+<section class="sec-alt" id="faq"><div class="wrap">
+  <div class="head"><div class="kicker">FAQ</div><h2>Frequently asked questions</h2></div>
+  <div class="faq">
+    <details><summary>Which apps can you audit?</summary><p>Web apps built with Lovable, Bolt, Cursor, Replit, v0 or by hand, especially those using Supabase or Firebase. You need a public URL, a GitHub repository, or both.</p></details>
+    <details><summary>Is the free quick scan really free?</summary><p>Yes. It runs passive checks on what any visitor can see, shows your score and how many problems we found, and needs no sign-up. It is limited to 5 scans per day per IP address.</p></details>
+    <details><summary>Will the audit break my app or change my data?</summary><p>No. We never write to your database, never send floods of traffic, and send at most 30 requests when testing rate limits. Tests that go beyond what a normal visitor does only run after you prove you own the site.</p></details>
+    <details><summary>Why do you need me to prove I own the site?</summary><p>So the tool can't be used against someone else's app. Add a DNS TXT record, a file at /.well-known/lra-verify.txt, or a meta tag. Until then, only passive checks run.</p></details>
+    <details><summary>Do you keep my code?</summary><p>No. Your repository is copied into a temporary container for the audit and deleted when the task ends. We keep only short snippets tied to findings.</p></details>
+    <details><summary>Do you store my users' data?</summary><p>No. When we find a table anyone can read, we record its name, column names and row count, never the rows.</p></details>
+    <details><summary>What are test accounts for?</summary><p>With two throwaway accounts in your app, we check whether one signed-in user can read another user's data, the most common serious problem in AI-built apps. Passwords are encrypted and used only during your audits. Never use real customer accounts.</p></details>
+    <details><summary>How does the AI part work?</summary><p>Claude, running on Amazon Bedrock, reviews each finding to remove false alarms, explain the impact in plain words and write a fix prompt for your tool. Problems we proved against your live app can't be dismissed or downgraded by the AI.</p></details>
+    <details><summary>What do I do with the fix prompts?</summary><p>Copy a prompt, paste it into Lovable, Bolt, Cursor, Replit or v0, review the change it makes, then re-run the audit to confirm the fix.</p></details>
+    <details><summary>Can I re-audit automatically?</summary><p>Yes. Connect GitHub and turn on re-audit on push. Each push to your default branch starts a new audit, and the report shows what you fixed and what is new.</p></details>
+    <details><summary>Is a clean report a guarantee my app is secure?</summary><p>No. The audit finds common, serious problems and proves them where it can, but no automated check can guarantee an app is secure. The report lists exactly which checks ran and which were skipped.</p></details>
+    <details><summary>Can I share the report with a customer or investor?</summary><p>Yes. Download it as a PDF or HTML file and send it as evidence of what was checked and fixed. It is not a compliance certificate such as SOC 2.</p></details>
+  </div>
+</div></section>
+
+<section><div class="wrap"><div class="band">
+  <h2>Find out before your users do</h2>
+  <p class="sub">Tell us about your app and how it was built. We'll set you up with an audit and walk you through the report.</p>
+  <div class="cta" style="justify-content:center"><a class="btn btn-primary" href="mailto:info@deepschemalabs.com?subject=Launch%20Readiness%20Audit%20early%20access">Get early access</a><a class="btn btn-ghost" href="mailto:info@deepschemalabs.com?subject=Launch%20Readiness%20Audit%20pricing">Request pricing</a></div>
+</div>
+<p class="legal">Automated checks find common problems; they are not a guarantee that an app is secure. Only scan apps you own or have permission to test. Product names mentioned are trademarks of their respective owners.</p>
+</div></section>
+</main>
+<footer>
+  <div class="wrap foot">
+    <a class="brand" href="/"><img src="/assets/logo.svg" alt="" width="30" height="30">Deep Schema Labs</a>
+    <nav aria-label="Footer"><a href="/products.html">Products</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="mailto:info@deepschemalabs.com">info@deepschemalabs.com</a></nav>
+    <span>&copy; <span id="y">2026</span> Deep Schema Labs</span>
+  </div>
+</footer>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>
