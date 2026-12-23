@@ -1,0 +1,132 @@
+name: SEO agent
+
+# Weekly: pull Search Console data, let Claude improve the pages, check the changes,
+# then open a pull request and merge it if every check passes. GitHub Pages then publishes it.
+# Setup steps are in seo-agent/README.md.
+
+on:
+  schedule:
+    - cron: '17 4 * * 1'   # Mondays 04:17 UTC
+  workflow_dispatch:
+    inputs:
+      review_only:
+        description: 'Open the pull request but do not merge it'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+  id-token: write
+
+concurrency:
+  group: seo-agent
+  cancel-in-progress: false
+
+jobs:
+  seo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # the safety checks read the history to enforce the cooldown
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Search Console client
+        run: pip install --quiet google-auth requests
+
+      - name: Pull Search Console data
+        id: gsc
+        continue-on-error: true   # without data the agent still does technical fixes
+        env:
+          GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
+          GSC_SITE_URL: ${{ vars.GSC_SITE_URL }}
+        run: python3 seo-agent/gsc_report.py
+
+      - name: Today's date
+        id: today
+        run: echo "date=$(date -u +%F)" >> "$GITHUB_OUTPUT"
+
+      - name: Run the SEO agent
+        uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          prompt: |
+            Today is ${{ steps.today.outputs.date }}. Read seo-agent/PROMPT.md and follow it exactly.
+            Search Console data: ${{ steps.gsc.outcome == 'success' && 'seo-agent/.data/gsc.md' || 'not available this week (the data pull failed); do only the technical basics' }}.
+          claude_args: >-
+            --model ${{ vars.SEO_AGENT_MODEL || 'claude-opus-5-6' }}
+            --max-turns 60
+            --permission-mode acceptEdits
+            --allowedTools "Read,Edit,Write,Glob,Grep,Bash(python3 scripts/check_site.py),Bash(python3 scripts/faq_jsonld.py)"
+            --disallowedTools "WebFetch,WebSearch"
+
+      - name: Sync FAQ structured data
+        run: python3 scripts/faq_jsonld.py
+
+      - name: Safety checks
+        id: guard
+        run: python3 seo-agent/guard.py
+
+      - name: Site checks
+        id: site
+        if: steps.guard.outputs.changed == 'true'
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          python3 scripts/check_site.py | tee seo-agent/.data/site-check.txt
+
+      - name: Open pull request and merge
+        if: steps.guard.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GUARD_OK: ${{ steps.guard.outputs.ok }}
+          SITE_OK: ${{ steps.site.outcome == 'success' }}
+          GSC_OK: ${{ steps.gsc.outcome == 'success' }}
+          REVIEW_ONLY: ${{ inputs.review_only || false }}
+        run: |
+          set -euo pipefail
+          DAY=$(date -u +%F)
+          BRANCH="seo-agent/$DAY-${{ github.run_id }}"
+          TITLE="SEO agent: weekly changes $DAY"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$BRANCH"
+          git add -u
+          git commit -q -m "$TITLE"
+          git push -q -u origin "$BRANCH"
+
+          D=seo-agent/.data
+          {
+            cat "$D/summary.md" 2>/dev/null || echo "The agent wrote no summary."
+            echo
+            cat "$D/guard.md"
+            echo
+            echo "## Site checks"
+            echo '```'
+            cat "$D/site-check.txt" 2>/dev/null || true
+            echo '```'
+            [ "$GSC_OK" = true ] || echo "**Search Console data could not be pulled this week; see the workflow log.**"
+          } > "$D/pr-body.md"
+
+          URL=$(gh pr create --base main --head "$BRANCH" --title "$TITLE" --body-file "$D/pr-body.md")
+          echo "Pull request: $URL" >> "$GITHUB_STEP_SUMMARY"
+
+          if [ "$GUARD_OK" = true ] && [ "$SITE_OK" = true ] && [ "$REVIEW_ONLY" != true ]; then
+            gh pr merge "$URL" --squash --delete-branch --subject "$TITLE"
+            echo "Merged automatically." >> "$GITHUB_STEP_SUMMARY"
+          else
+            gh pr comment "$URL" --body "Not merged automatically: a check failed or this was a review-only run. Review the changes and merge or close this pull request."
+            echo "Left open for review." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Report
+        if: always()
+        run: |
+          cat seo-agent/.data/summary.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+          cat seo-agent/.data/guard.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true

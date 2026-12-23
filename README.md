@@ -10,5 +10,6 @@ The company website for Deep Schema Labs, live at https://deepschemalabs.com.
 - **SEO:** every page has a title, meta description, canonical URL and Open Graph tags. Product pages carry `SoftwareApplication`, `BreadcrumbList` and `FAQPage` structured data. `sitemap.xml` and `robots.txt` are in the root.
 - **Checks:** `python3 scripts/check_site.py` checks headings, metadata, structured data, links and the sitemap. GitHub Actions runs it on every push.
 - **FAQ structured data:** after editing an FAQ, run `python3 scripts/faq_jsonld.py` so the `FAQPage` data matches the visible questions word for word.
+- **SEO agent:** a weekly GitHub Actions job uses Search Console data and Claude to improve titles, descriptions, internal links and FAQs, checks the changes and merges them automatically. See `seo-agent/README.md` for how it works and how to set it up.
 - **Hosting:** GitHub Pages, deployed from `main`. Static HTML/CSS, no build step. `.nojekyll` turns off Jekyll processing.
 - **Domain:** the `CNAME` file sets the custom domain to `deepschemalabs.com`.
